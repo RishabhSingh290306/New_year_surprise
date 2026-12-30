@@ -14,7 +14,7 @@ const memories = [
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screenshot_20261231_013005_Instagram_vt85oc.jpg",
     caption: "Janpath called. They want their cover girl back." },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/VID-20261127-WA0017_1_ybhsfe.jpg",
-    caption: "Conrad, what’s her Wordle streak? Yeah, I thought so. 😌" }
+    caption: "Conrad, you had three seasons. I just needed December. 😉" }
 ]
 const wallPhotos = [memories[0].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/20261223_161654_szetal.jpg", memories[2].url, memories[4].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013304_Instagram_uujejw.jpg", memories[5].url]
 const $ = id => document.getElementById(id)
