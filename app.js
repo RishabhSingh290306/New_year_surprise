@@ -32,7 +32,7 @@ let unlocked = false
 const secret = 'RAANU'
 let guess = ''
 let row = 0
-const message = text => $('hint').textContent = text
+const message = text => $('guessStatus').textContent = text
 function paint() {
   Array.from($('board').children[row].children).forEach((tile,i) => {
     tile.textContent = guess[i] || ''
@@ -82,9 +82,9 @@ function play(key) {
     guess = ''
     if (row === 6) {
       $('reset').hidden = false
-      return message('It’s Raanu. Try again, our streak is safe!')
+      return message('Out of guesses. Try again!')
     }
-    message(row >= 4 ? 'R A A _ U  •  Just one letter left!' : 'It starts with R and has two A’s.')
+    message('')
   } else if (key === 'Backspace') guess = guess.slice(0,-1)
   else if (/^[A-Z]$/.test(key) && guess.length<5) guess += key
   paint()
