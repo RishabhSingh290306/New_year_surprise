@@ -116,3 +116,52 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 video{display:block;width:100%;aspect-ratio:4/5;background:#10112d;border:1px solid #ffda9477;border-radius:16px;box-shadow:0 15px 45px #09091d55}
 summary{cursor:pointer;padding:16px}
 #finale p{font-size:17px}
+
+/* Summer on the coast, midnight in Manhattan */
+body{background:linear-gradient(#9ad5ec,#fff1d3 43%,#ffbd91 68%,#f6d1a4) fixed;color:#163859}
+body::before{content:"";position:fixed;inset:auto 0 0;height:54svh;background:url(coast.svg) center bottom/100% 100% no-repeat;z-index:-2}
+header{justify-content:space-between;z-index:1;font:700 23px book}
+.series{display:flex;align-items:center;gap:9px}
+.series svg{width:44px}
+#music{background:#fffaf0b3;border-color:#16385955}
+main{padding:86px 12px 24px}
+#cover{background:none}
+#cover small,#lock small,#letter small{color:#174570}
+h1{margin:15px auto 0;font-size:clamp(48px,min(8vw,10svh),104px)}
+h1 em{color:#116396;font-size:1.48em}
+#cover p{font:italic 20px Georgia;margin:10px auto;text-wrap:balance}
+.gift{width:min(78vw,44svh,430px);filter:drop-shadow(0 12px 10px #69482933);margin:4px auto}
+.cta,#album #next{background:#ffcf38;color:#112e51;border:2px solid #fff5c2;box-shadow:0 5px 0 #183855,0 12px 20px #18385529;font:bold 16px Georgia}
+.paper,#lock{border:1px solid #fff;border-top:6px solid #ffce33;background:#fffdf5;box-shadow:0 15px 55px #16385938;border-radius:8px}
+.paper h2,.paper em{color:#135680}
+#wall{opacity:.86}
+#wall div{width:min(15vw,21vh);top:14%;background:#feebba;color:#23618d}
+#wall div:nth-child(3),#wall div:nth-child(4){top:30%}
+#wall div:nth-child(n+5){display:none}
+#wall div:before{background:#ffcc51a6}
+#back{background:#fff9e8de;border-radius:22px;padding:10px 18px}
+.night{background:linear-gradient(#09172e,#173863 57%,#a56576) fixed}
+.night:before{height:39svh;background-image:url(city.svg)}
+.night #back{background:#0d2440db;margin-top:10px}
+.night #wall{opacity:.22}
+.night #music,.night nav button{background:#162e4b}
+.night #album h2,.night #finale h2{color:#ffdc68;text-shadow:0 3px 12px #111}
+.night #album small,.night #finale small{color:#fff}
+#note{color:#193b5c;background:#fff3c4}
+#finale details{background:#0c1f39da;border-radius:20px;margin-top:14px;padding:0 12px}
+#finale details[open]{padding-bottom:10px}
+@media(max-width:950px){
+ #wall{opacity:.42}
+ #wall div{width:24vw;left:-8%}
+ #wall div:nth-child(even){right:-8%}
+ #wall div:nth-child(3),#wall div:nth-child(4){display:none}
+ body:before{height:38svh}
+ header{font-size:18px;top:18px}
+ .series svg{width:30px}
+ #music{font-size:12px;padding:10px}
+ h1{font-size:min(12vw,9svh)}
+ #cover p{font-size:17px;max-width:70vw}
+ #cover{padding-bottom:8vh}
+ #cover small,#album small{letter-spacing:1.5px}
+ #lock h2{font-size:32px}
+}

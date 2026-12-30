@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#79b6bf"/><stop offset="1" stop-color="#29658a"/></linearGradient>
+<pattern id="waves" width="280" height="47" patternUnits="userSpaceOnUse"><path d="M5 12h72m13 0h10m54 20h82m-199 9h22" stroke="#fff8db" stroke-width="3" opacity=".42"/></pattern>
+<g id="window" fill="#25486a" stroke="white" stroke-width="3"><rect width="31" height="50"/><path d="M15 0v50M0 23h31"/></g>
+<path id="gull" d="M0 0q23-5 39 11Q53-11 84-12Q56-5 40 18Q23 4 0 0" fill="#32617b"/>
+</defs>
+<circle cx="1105" cy="225" r="88" fill="#fff7cd"/>
+<use href="#gull" x="934" y="80"/><use href="#gull" transform="translate(1040 116) scale(.55)"/><use href="#gull" transform="translate(422 106) scale(.72)"/>
+<path fill="#7495a2" d="M970 258Q1180 224 1260 230T1440 174V270Z"/>
+<path fill="url(#sea)" d="M0 249H1440V540H0Z"/>
+<path fill="url(#waves)" d="M0 249H1440V540H0Z"/>
+<path stroke="#ffdda1" stroke-width="5" stroke-linecap="round" d="M1010 255h185m-154 9h114m-87 12h112m-154 17h100m30 2h30m-108 25h73m-113 30h95m-65 42h58"/>
+<g transform="translate(35 58)">
+<path fill="#e7caa9" d="M0 70H242V240H0Z"/>
+<path fill="#304861" d="M-22 85L15 4H231L277 85Z"/>
+<path fill="#fff2d5" d="M117 236V79L188 4L260 79V236Z"/>
+<path stroke="#45546b" stroke-width="11" fill="none" d="M103 87L188-4L274 87"/>
+<use href="#window" x="171" y="53"/><use href="#window" x="15" y="95"/><use href="#window" x="65" y="95"/>
+<path fill="#547995" d="M-20 166L5 143H258L279 166Z"/>
+<path stroke="#fffce1" stroke-width="7" d="M-15 166H275M0 166v70m60-70v70m65-70v70m65-70v70m65-70v70M0 201H255M0 227H255"/>
+</g>
+<path fill="#446b68" d="M0 245Q58 204 103 262Q130 234 179 273Q300 249 420 305L0 339Z"/>
+<path fill="#f8d49f" d="M0 294Q305 276 495 328Q140 365 407 410Q944 450 1440 522V540H0Z"/>
+<path fill="none" stroke="#fff8de" stroke-width="11" d="M444 332Q150 372 407 410Q930 450 1440 522"/>
+<path fill="#27585d" d="M0 469Q41 396 112 452Q156 405 217 499Q300 458 390 540H0M1440 383Q1346 380 1318 471Q1230 420 1200 522L1090 540H1440"/>
+</svg>

@@ -15,10 +15,10 @@ const notes = [
   'My favourite plot twist of 2026.',
   '“Just friends.” Sure. ♡',
   'You make me smile at my phone.',
-  'One beach date this year, please?',
+  'Cousins Beach, you, me, and one very long summer.',
   'Conrad has some competition.',
   'The Summer I Turned Pretty? You, all year.',
-  'How I Met Your Mother deserves a rewatch with you.',
+  'I’d bring you a blue French horn. Or fries. Probably both.',
   'Call It What You Want. I call it luck.',
   'Yes, you’re getting pampered again.',
   'My shweetu, even on the grumpy days.',
@@ -145,6 +145,12 @@ photos.forEach((url,i) => {
     <image href="${url}" x="7" y="7" width="156" height="242" preserveAspectRatio="xMidYMid meet"/>
     <rect x="52" y="-8" width="66" height="20" fill="#f7ca82" opacity=".8"/>
     <text x="85" y="264" fill="#352944" font-size="12" text-anchor="middle">Tap to enlarge</text>`
+  photo.querySelector("image").onerror = () => {
+    photo.querySelector("image")?.remove()
+    photo.querySelector("text:last-child").textContent = "Cousins Beach • 2027"
+    photo.style.cursor = "default"
+    photo.onclick = null
+  }
   photo.onclick = () => {
     if (i !== index || moving) return
     $('full').src = url
@@ -185,7 +191,7 @@ function showPhoto(step) {
     $('count').textContent = (index+1)+' / '+photos.length
     $('prev').disabled = index===0
     $('next').disabled = false
-    $('next').textContent = index===photos.length-1 ? 'One last thing ▶' : 'Next photo →'
+    $('next').textContent = index===photos.length-1 ? 'Season finale ▶' : 'Next photo →'
     if (!still) {
       for (let n=0;n<32;n++) {
         const spark = document.createElement('span')
