@@ -25,9 +25,73 @@ const notes = [
   'Here’s to a whole album of us next year.'
 ]
 const $ = id => document.getElementById(id)
+for (const [slot,i] of [0,3,5,7,8,10].entries()) {
+  const print = document.createElement('div')
+  const image = new Image()
+  image.alt = ''
+  image.onload = () => print.append(image)
+  image.src = photos[i]
+  print.textContent = ['☀','☂','✈','☾','✧','♫'][slot]
+  $('wall').append(print)
+}
+
+let unlocked = false
+let attempt = ''
+function resetLock() {
+  attempt = ''
+  $('answer').textContent = '_ _ _ _'
+  $('hint').textContent = 'Tap the letters in order.'
+  for (const key of $('keys').children) key.disabled = false
+}
+for (const char of 'UNRA') {
+  const key = document.createElement('button')
+  key.textContent = char
+  key.onclick = () => {
+    key.disabled = true
+    attempt += char
+    $('answer').textContent = attempt.padEnd(4,'_').split('').join(' ')
+    if (attempt === 'RANU') {
+      unlocked = true
+      document.querySelector('#cover .cta').textContent = 'Read your letter'
+      openPage('letter')
+    } else if (attempt.length === 4) {
+      $('hint').textContent = 'Almost, babu! Try again starting with RA.'
+      $('reset').focus()
+    }
+  }
+  $('keys').append(key)
+}
+$('reset').onclick = resetLock
+
+// Each curve ends at a numbered photo stop. Scroll the map under the runner.
+const route = $('route')
+const stops = [0]
+let path = 'M180 0'
+let x = 180
+photos.forEach((url,i) => {
+  const end = i%2 ? 285 : 75
+  const y = i*140
+  path += ' C'+[x,y+70,end,y+70,end,y+140].join(' ')
+  route.setAttribute('d',path)
+  stops.push(route.getTotalLength())
+  x = end
+  const pin = document.createElementNS(route.namespaceURI,'g')
+  pin.setAttribute('stroke','none')
+  pin.setAttribute('transform','translate('+end+' '+(y+140)+')')
+  pin.innerHTML = '<circle r="16" fill="#274c47" stroke="white" stroke-width="3"/><text y="5" text-anchor="middle" fill="white">'+(i+1)+'</text><text x="'+(i%2?-195:195)+'" font-size="26">'+['🌲','🌻','🏡','🌳'][i%4]+'</text>'
+  $('track').append(pin)
+})
 let index = 0
+let frame
 function showPhoto(step) {
-  index = (index + step + photos.length) % photos.length
+  cancelAnimationFrame(frame)
+  const start = step ? stops[index+1] : stops[index]
+  index += step
+  const end = stops[index+1]
+  const card = document.querySelector('figure')
+  card.classList.add('waiting')
+  $('prev').disabled = $('next').disabled = true
+  $('count').textContent = 'Running…'
   const img = $('photo')
   img.hidden = true
   $('placeholder').hidden = false
@@ -37,13 +101,37 @@ function showPhoto(step) {
   }
   img.src = photos[index]
   document.querySelector('figcaption').textContent = notes[index]
-  $('count').textContent = (index + 1) + ' / ' + photos.length
+  const began = performance.now()
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  $('boy').classList.add('running')
+  function move(time) {
+    const t = still ? 1 : Math.min(1,Math.max(0,(time-began)/1100))
+    const point = route.getPointAtLength(start+(end-start)*t)
+    $('track').setAttribute('transform','translate(0 '+(103-point.y)+')')
+    $('runner').setAttribute('transform','translate('+point.x+' 88)')
+    if (t < 1) {
+      frame = requestAnimationFrame(move)
+      return
+    }
+    $('boy').classList.remove('running')
+    card.classList.remove('waiting')
+    $('count').textContent = (index+1)+' / '+photos.length
+    $('prev').disabled = index === 0
+    $('next').disabled = index === photos.length-1
+  }
+  frame = requestAnimationFrame(move)
 }
 $('next').onclick = () => showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
-const pages = ['cover','letter','album','wish']
+const pages = ['cover','lock','letter','album','wish']
 let current = 0
 function openPage(page) {
+  cancelAnimationFrame(frame)
+  if (page === 'letter' && !unlocked) page = 'lock'
+  if (page === 'lock') {
+    if (unlocked) page = 'cover'
+    else resetLock()
+  }
   $(pages[current]).hidden = true
   current = pages.indexOf(page)
   $(page).hidden = false
