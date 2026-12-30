@@ -1,7 +1,7 @@
 // Layer moving bands of reflected light with softly defocused sun glints.
 const updateWater = (() => {
-  const canvas = document.getElementById('water')
-  const ctx = canvas.getContext('2d',{alpha:false})
+  let canvas = document.getElementById('water')
+  let ctx = canvas.getContext('2d',{alpha:false})
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const grid = Float32Array.from({length:65536},()=>Math.random()-.5)
   const smooth = x => x*x*(3-2*x)
@@ -18,7 +18,48 @@ const updateWater = (() => {
     phase:Math.random()*6.28, speed:.45+Math.random(), bright:i%8===0
   }))
   let pixels, frame, last
+  const bubbles = Array.from({length:44},()=>({
+    x:Math.random(), y:Math.random(), radius:1.2+Math.random()**3*6
+  }))
+  function paintPool(time) {
+    const {width:w,height:h,data} = pixels
+    const t=time*.00024
+    // Moving bands of concentrated light across the pool floor.
+    for(let y=0;y<h;y++) {
+      const v=y/h
+      for(let x=0;x<w;x++) {
+        const a=x/31, b=y/27
+        const warp=noise(a*.8+t,b*.7-t)
+        const surface=noise(a+warp,b+t+warp)+.48*noise(a*2-t,b*2+warp)
+        const glint=1/(1+550*surface*surface)
+        const light=glint*52+warp*36+surface*19
+        const k=(y*w+x)*4
+        data[k]=63-55*v+light
+        data[k+1]=194-79*v+light
+        data[k+2]=202-49*v+light*.8
+        data[k+3]=255
+      }
+    }
+    ctx.putImageData(pixels,0,0)
+    for(const drop of bubbles) {
+      const r=drop.radius
+      const x=drop.x*w+Math.sin(t*3+drop.y*47)*5
+      const y=(1-(drop.y+t*.12*(1+r*.14))%1)*(h+16)-8
+      const glow=ctx.createRadialGradient(x,y,0,x,y,r)
+      glow.addColorStop(0,'#bfffff09')
+      glow.addColorStop(.72,'#adfaff22')
+      glow.addColorStop(.92,'#ecffffaa')
+      glow.addColorStop(1,'#ffffff00')
+      ctx.fillStyle=glow
+      ctx.fillRect(x-r,y-r,r*2,r*2)
+      ctx.beginPath()
+      ctx.arc(x-r*.34,y-r*.45,r*.2,0,Math.PI*2)
+      ctx.fillStyle='#ffffffd9'
+      ctx.fill()
+    }
+  }
   function paint(time) {
+    if(canvas.id==='pool') return paintPool(time)
     const w=canvas.width, h=canvas.height, t=time*.00019
     const data=pixels.data
     for(let y=0;y<h;y++) {
@@ -63,7 +104,10 @@ const updateWater = (() => {
   }
   function update() {
     cancelAnimationFrame(frame)
-    if(document.hidden || !document.body.classList.contains('opening')) return
+    const pool = document.body.classList.contains('poolside')
+    if(document.hidden || (!pool && !document.body.classList.contains('opening'))) return
+    canvas=document.getElementById(pool ? 'pool' : 'water')
+    ctx=canvas.getContext('2d',{alpha:false})
     const scale=Math.min(1,360/Math.max(innerWidth,innerHeight))
     canvas.width=Math.round(innerWidth*scale)
     canvas.height=Math.round(innerHeight*scale)

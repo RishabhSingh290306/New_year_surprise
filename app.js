@@ -206,7 +206,8 @@ function openPage(page) {
   document.querySelector("video").pause()
   cancelAnimationFrame(frame)
   moving = false
-  document.body.classList.toggle("night",page==="album" || page==="finale")
+  document.body.classList.toggle('poolside',page === 'album')
+  document.body.classList.toggle('night',page === 'finale')
   if (page === 'letter' && !unlocked) page = 'lock'
   if (page === 'lock') {
     if (unlocked) page = 'cover'

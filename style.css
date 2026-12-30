@@ -79,7 +79,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 #prints g{cursor:zoom-in}
 #note{position:absolute;top:21%;right:3%;width:46%;padding:4% 2%;font:600 6.2cqw/1.06 book;background:#fff7df;color:#36284e;rotate:3deg;border-radius:18px 18px 18px 0;animation:appear .48s ease-out}
 #note.left{left:3%;rotate:-3deg;border-radius:18px 18px 0 18px}
-.spark{position:absolute;top:45%;background:#ffdb8e;box-shadow:0 0 9px gold;width:6px;height:6px;border-radius:50%;pointer-events:none}
+.spark{position:absolute;top:45%;background:radial-gradient(circle at 30% 25%,white 8%,transparent 25%);border:1px solid #fff9;box-shadow:inset 0 -2px 4px #bcffffaa;width:12px;height:12px;border-radius:50%;pointer-events:none}
 #album nav{margin:0 auto 8px}
 #album #next{background:#ffda94;color:#302344;font:bold 15px Arial;padding:14px 18px}
 #zoom{width:min(94vw,580px);background:#fff8e8;border:0;border-radius:12px;color:#36284e}
@@ -97,9 +97,9 @@ video{display:block;width:100%;aspect-ratio:4/5;background:#10112d;border:1px so
 summary{cursor:pointer;padding:16px}
 #finale p{font-size:17px}
 
-/* Summer on the coast, midnight in Manhattan */
+/* Summer on the coast, midnight by the water */
 body{background:linear-gradient(#9ad5ec,#fff1d3 43%,#ffbd91 68%,#f6d1a4) fixed;color:#163859}
-#coast,.night::before{position:fixed;inset:auto 0 0;height:54svh;width:100%;z-index:-2}
+#coast{position:fixed;inset:auto 0 0;height:54svh;width:100%;z-index:-2}
 .opening #coast,.night #coast{display:none}
 header{justify-content:space-between;z-index:1;font:700 23px book}
 .series{display:flex;align-items:center;gap:9px}
@@ -116,11 +116,11 @@ h1 em{color:#116396;font-size:1.48em}
 .paper h2,.paper em{color:#135680}
 #back{background:#fff9e8de;border-radius:22px;padding:10px 18px}
 .night{background:linear-gradient(#09172e,#173863 57%,#a56576) fixed}
-.night:before{content:"";height:39svh;background:url(city.svg) center bottom/100% 100% no-repeat}
+
 .night #back{background:#0d2440db;margin-top:10px}
 .night #music,.night nav button{background:#162e4b}
-.night #album h2,.night #finale h2{color:#ffdc68;text-shadow:0 3px 12px #111}
-.night #album small,.night #finale small{color:#fff}
+.night #finale h2{color:#ffdc68;text-shadow:0 3px 12px #111}
+.night #finale small{color:#fff}
 #note{color:#193b5c;background:#fff3c4}
 #finale details{background:#0c1f39da;border-radius:20px;margin-top:14px;padding:0 12px}
 #finale details[open]{padding-bottom:10px}
@@ -224,3 +224,16 @@ body.opening{background:#528f9f}
  @keyframes arrive{0%{opacity:0;translate:0 15px;visibility:hidden}1%{visibility:visible}100%{opacity:1;translate:0 0;visibility:visible}}
  @keyframes fadeIn{from{opacity:0}}
 }
+
+#pool,.poolside #coast{display:none}
+.poolside{background:#137f98;color:#fff}
+.poolside #pool{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.poolside .series,.poolside #album h2{color:white;text-shadow:0 2px 9px #034663aa}
+.poolside #album small{color:white;text-shadow:0 1px 4px #003f5e}
+.poolside #album h2{outline:none;font-size:clamp(46px,8svh,80px)}
+.poolside #music,.poolside #prev,.poolside #back{background:#07516acf;color:white;border:1px solid #ffffff91}
+.poolside #back{margin-top:8px}
+.poolside #count{font:16px Georgia;text-shadow:0 1px 5px #003451}
+.poolside #note{background:#f6fffced;box-shadow:0 8px 16px #07465b33;border:2px solid white;color:#114863}
+.poolside #lane{filter:drop-shadow(0 6px 5px #02586c45)}
+.poolside #album #next{background:#fff4c4;color:#10445a;box-shadow:0 4px 0 #126a81}
