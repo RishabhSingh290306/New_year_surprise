@@ -145,14 +145,13 @@ function openPage(page) {
 }
 document.querySelectorAll('[data-page]').forEach(btn => {
   btn.onclick = () => {
-    if (current === 0 && !musicChosen) startMusic()
     openPage(btn.dataset.page)
   }
 })
 $('back').onclick = () => openPage(pages[current-1])
 
 const song = $('song')
-let musicChosen = false
+let waitingForGesture = false
 song.volume = .32
 function updateMusic() {
   $('music').textContent = song.paused ? '♫ Music off' : '♫ Music on'
@@ -160,19 +159,29 @@ function updateMusic() {
 }
 song.onplay = song.onpause = updateMusic
 async function startMusic() {
-  musicChosen = true
+  waitingForGesture = false
   try {
     await song.play()
-  } catch {
+  } catch (error) {
+    if (error.name === 'AbortError' || !song.paused) return
+    waitingForGesture = error.name === 'NotAllowedError'
     updateMusic()
-    $('music').textContent = '♫ Tap to retry'
+    $('music').textContent = waitingForGesture ? '♫ Tap for music' : '♫ Tap to retry'
   }
 }
 $('music').onclick = () => {
-  musicChosen = true
+  waitingForGesture = false
   if (song.paused) startMusic()
   else song.pause()
 }
+
+function unlockAudio(event) {
+  if (!waitingForGesture || $('music').contains(event.target)) return
+  startMusic()
+}
+document.addEventListener('click', unlockAudio)
+document.addEventListener('keydown', unlockAudio)
+startMusic()
 
 // The shoreline stretches to fit the screen. Keep the rising sun circular.
 new ResizeObserver(([entry]) => {
