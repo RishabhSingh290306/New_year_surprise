@@ -203,6 +203,7 @@ $('prev').onclick = () => showPhoto(-1)
 const pages = ['cover','lock','letter','album','wish']
 let current = 0
 function openPage(page) {
+  resetWish()
   cancelAnimationFrame(frame)
   moving = false
   document.body.classList.toggle("night",page==="album")
@@ -225,20 +226,72 @@ document.querySelectorAll('[data-page]').forEach(btn => {
   btn.onclick = () => openPage(btn.dataset.page)
 })
 $('back').onclick = () => openPage(pages[current-1])
-$('celebrate').onclick = () => {
-  $('celebrate').textContent = 'I love you, Nandani ♥'
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  for (let n=0;n<70;n++) {
-    const piece = document.createElement('i')
-    piece.textContent = ['♥','✦','♡'][n%3]
-    piece.setAttribute('aria-hidden','true')
-    piece.style.left = Math.random()*98+'vw'
-    piece.style.fontSize = 12+Math.random()*25+'px'
-    document.body.append(piece)
-    piece.animate({transform:['translateY(0)','translateY(115vh) rotate(360deg)']},
-      {duration:2400+Math.random()*2200,delay:Math.random()*1400}).onfinish = () => piece.remove()
+const dreams = [
+  'I pictured us squeezed under one yellow umbrella. I’d let my shoulder get soaked just to keep you dry.',
+  'I pictured us barefoot on the beach at sunset, taking a blurry selfie you’d make me retake twelve times. I’d keep the first one.',
+  'I pictured us on the same sofa, hiding our Wordle guesses from each other. That’s the streak I want to keep.'
+]
+let wishTimer
+function resetWish() {
+  clearTimeout(wishTimer)
+  $('sky').hidden = true
+  $('invitation').hidden = false
+  document.querySelectorAll('.firework').forEach(piece => piece.remove())
+}
+function chooseStar() {
+  resetWish()
+  document.body.classList.add('night')
+  $('invitation').hidden = $('launch').hidden = $('reveal').hidden = true
+  $('sky').hidden = $('choose').hidden = false
+  $('clock').textContent = '11:59 PM'
+  $('sky').querySelector('small').firstChild.textContent = '31 December 2026  ✦  '
+  $('choose').querySelector('h2').focus()
+  scrollTo(0,0)
+}
+$('celebrate').onclick = $('again').onclick = chooseStar
+
+function fireworks() {
+  for (const [x,y,delay,color] of [[20,22,0,'#ffdf82'],[82,31,420,'#fda6cc'],[50,14,900,'#a0eaff'],[18,70,1400,'#fda6cc'],[85,74,1800,'#ffdf82']]) {
+    for (let i=0;i<32;i++) {
+      const dot = document.createElement('span')
+      dot.className = 'firework'
+      dot.style.cssText = 'left:'+x+'%;top:'+y+'%;color:'+color
+      $('sky').append(dot)
+      const angle = i*Math.PI/16
+      const radius = i%2 ? 13 : 21
+      const dx = Math.cos(angle)*radius
+      const dy = Math.sin(angle)*radius
+      dot.animate([
+        {opacity:1,transform:'translate(0,0)'},
+        {opacity:1,transform:'translate('+dx+'vmin,'+dy+'vmin)',offset:.55},
+        {opacity:0,transform:'translate('+dx*1.2+'vmin,'+(dy*1.2+8)+'vmin)'}
+      ],{duration:1600,delay,easing:'ease-out'}).onfinish = () => dot.remove()
+    }
   }
 }
+document.querySelectorAll('#stars button').forEach((star,i) => {
+  star.onclick = () => {
+    $('choose').hidden = true
+    $('launch').hidden = false
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let seconds = still ? 0 : 3
+    function tick() {
+      if (seconds > 0) {
+        $('seconds').textContent = seconds--
+        wishTimer = setTimeout(tick,1000)
+        return
+      }
+      $('launch').hidden = true
+      $('sky').querySelector('small').firstChild.textContent = '1 January 2027  ✦  '
+      $('clock').textContent = '12:00 AM'
+      $('dream').textContent = dreams[i]
+      $('reveal').hidden = false
+      $('reveal').querySelector('h2').focus()
+      if (!still) fireworks()
+    }
+    tick()
+  }
+})
 
 // Original music-box arpeggios
 let audio, timer, beat = 0

@@ -108,3 +108,25 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 #zoom button{padding:10px}
 #zoom p{margin:10px auto}
 @media(prefers-reduced-motion:reduce){#note,.running,.running .leg{animation:none}}
+
+#sky{width:min(92vw,580px);padding:32px 12px;text-wrap:balance}
+#sky small,#sky em{color:#ffda94;letter-spacing:1px}
+#sky h2{color:#fff6e3;font-size:clamp(38px,8vw,66px);margin:28px auto;outline:none}
+#sky p{font:clamp(17px,3vw,21px)/1.55 Georgia}
+#stars,#pair{display:flex;justify-content:space-evenly;margin:40px auto}
+#stars button,#pair span{width:33%;padding:0;color:#ffda94;font:16px Georgia}
+#stars button::first-line,#pair span::first-line{font:70px/1.4 Georgia;text-shadow:0 0 26px currentColor}
+#stars button:nth-child(2){color:#a0eaff;position:relative;bottom:28px}
+#stars button:last-child,#pair span:last-child{color:#fda6cc}
+#stars span{display:block;color:#fff6e3}
+#stars button:hover{transform:scale(1.12)}
+#seconds{font:130px book;color:#ffda94}
+#sky em{font-size:clamp(31px,6vw,46px);margin:30px auto}
+#again{padding:13px 24px;border:1px solid #ffda94;border-radius:40px}
+.firework{position:fixed;opacity:0;width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+#pair span{animation:join 3s ease-in forwards;--travel:76%}
+#pair span:last-child{--travel:-76%}
+@keyframes join{55%{transform:translateY(-32px)}100%{transform:translate(var(--travel),-115px) scale(.25);opacity:0}}
+#reveal{animation:appear 1s ease-out}
+}

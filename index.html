@@ -99,14 +99,39 @@
 <nav><button id="prev" aria-label="Previous photo">←</button><span id="count"></span><button id="next">Next photo →</button></nav>
 <dialog id="zoom"><button id="close">Close ×</button><img id="full" alt="Nandani"><p id="fullnote"></p></dialog>
 </section>
-<section hidden id="wish" class="paper">
+<section hidden id="wish">
+<div id="invitation" class="paper">
 <small>03 / 03 &nbsp; • &nbsp; My midnight wish</small>
 <h2>365 days from now…</h2>
 <p>I hope I’m looking at you, jaan, trying to pick my favourite memory of us and failing because we made too many.</p>
 <p>Somewhere in there I hope there’s a yellow umbrella, a beach day straight out of Cousins, and at least one evening where you forget Conrad exists for a whole five minutes.</p>
-<p>And when the clock strikes twelve again, I hope it’s still you and me.</p>
+
 <em>Happy 2027, my love ♡</em>
 <button class="cta" id="celebrate">Make a wish with me ✨</button>
+</div>
+<div id="sky" hidden>
+<small>31 December 2026 &nbsp; ✦ &nbsp; <span id="clock">11:59 PM</span></small>
+<div id="choose">
+<h2 tabindex="-1">Pick our lucky star</h2>
+<p>Think of a wish. Keep it a secret. Tap a star and we’ll send both our wishes up together.</p>
+<div id="stars">
+<button>✦<span>Rainy dates</span></button>
+<button>✦<span>Beach days</span></button>
+<button>✦<span>Our streak</span></button>
+</div>
+</div>
+<div id="launch" hidden>
+<div id="seconds" role="status"></div>
+<div id="pair"><span>✦<br>Nandani</span><span>✦<br>Rishabh</span></div>
+</div>
+<div hidden id="reveal">
+<h2 tabindex="-1">I wished for us.</h2>
+<p id="dream"></p>
+<p>Next New Year’s Eve, I want to be close enough to whisper “Happy New Year” to you before either of us reaches for our phone.</p>
+<em>I love you, Nandani ♡</em>
+<button id="again">↻ &nbsp; Wish again</button>
+</div>
+</div>
 </section>
 <button hidden id="back">← Back</button>
 </main>
