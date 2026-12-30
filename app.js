@@ -36,7 +36,7 @@ for (const [slot,i] of [0,3,5,7,8,10].entries()) {
 }
 
 let unlocked = false
-const secret = 'SMILE'
+const secret = 'RAANU'
 let guess = ''
 let row = 0
 const message = text => $('hint').textContent = text
@@ -89,9 +89,9 @@ function play(key) {
     guess = ''
     if (row === 6) {
       $('reset').hidden = false
-      return message('It’s SMILE. Try again, our streak is safe!')
+      return message('It’s RAANU. Try again, our streak is safe!')
     }
-    message(row >= 4 ? 'S M I _ E  •  Just one letter left!' : 'Hint: It starts with S. You do it too, babu.')
+    message(row >= 4 ? 'R A A _ U  •  Just one letter left!' : 'It starts with R and has two A’s, babu.')
   } else if (key === 'Backspace') guess = guess.slice(0,-1)
   else if (/^[A-Z]$/.test(key) && guess.length<5) guess += key
   paint()
