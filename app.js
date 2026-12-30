@@ -185,7 +185,7 @@ function showPhoto(step) {
     $('count').textContent = (index+1)+' / '+photos.length
     $('prev').disabled = index===0
     $('next').disabled = false
-    $('next').textContent = index===photos.length-1 ? 'Midnight wish ✦' : 'Next photo →'
+    $('next').textContent = index===photos.length-1 ? 'One last thing ▶' : 'Next photo →'
     if (!still) {
       for (let n=0;n<32;n++) {
         const spark = document.createElement('span')
@@ -198,15 +198,15 @@ function showPhoto(step) {
   }
   frame = requestAnimationFrame(move)
 }
-$('next').onclick = () => index===photos.length-1 ? openPage('wish') : showPhoto(1)
+$('next').onclick = () => index===photos.length-1 ? openPage('finale') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
-const pages = ['cover','lock','letter','album','wish']
+const pages = ['cover','lock','letter','album','finale']
 let current = 0
 function openPage(page) {
-  resetWish()
+  document.querySelector("video").pause()
   cancelAnimationFrame(frame)
   moving = false
-  document.body.classList.toggle("night",page==="album")
+  document.body.classList.toggle("night",page==="album" || page==="finale")
   if (page === 'letter' && !unlocked) page = 'lock'
   if (page === 'lock') {
     if (unlocked) page = 'cover'
@@ -226,73 +226,6 @@ document.querySelectorAll('[data-page]').forEach(btn => {
   btn.onclick = () => openPage(btn.dataset.page)
 })
 $('back').onclick = () => openPage(pages[current-1])
-const dreams = [
-  'I pictured us squeezed under one yellow umbrella. I’d let my shoulder get soaked just to keep you dry.',
-  'I pictured us barefoot on the beach at sunset, taking a blurry selfie you’d make me retake twelve times. I’d keep the first one.',
-  'I pictured us on the same sofa, hiding our Wordle guesses from each other. That’s the streak I want to keep.'
-]
-let wishTimer
-function resetWish() {
-  clearTimeout(wishTimer)
-  $('sky').hidden = true
-  $('invitation').hidden = false
-  document.querySelectorAll('.firework').forEach(piece => piece.remove())
-}
-function chooseStar() {
-  resetWish()
-  document.body.classList.add('night')
-  $('invitation').hidden = $('launch').hidden = $('reveal').hidden = true
-  $('sky').hidden = $('choose').hidden = false
-  $('clock').textContent = '11:59 PM'
-  $('sky').querySelector('small').firstChild.textContent = '31 December 2026  ✦  '
-  $('choose').querySelector('h2').focus()
-  scrollTo(0,0)
-}
-$('celebrate').onclick = $('again').onclick = chooseStar
-
-function fireworks() {
-  for (const [x,y,delay,color] of [[20,22,0,'#ffdf82'],[82,31,420,'#fda6cc'],[50,14,900,'#a0eaff'],[18,70,1400,'#fda6cc'],[85,74,1800,'#ffdf82']]) {
-    for (let i=0;i<32;i++) {
-      const dot = document.createElement('span')
-      dot.className = 'firework'
-      dot.style.cssText = 'left:'+x+'%;top:'+y+'%;color:'+color
-      $('sky').append(dot)
-      const angle = i*Math.PI/16
-      const radius = i%2 ? 13 : 21
-      const dx = Math.cos(angle)*radius
-      const dy = Math.sin(angle)*radius
-      dot.animate([
-        {opacity:1,transform:'translate(0,0)'},
-        {opacity:1,transform:'translate('+dx+'vmin,'+dy+'vmin)',offset:.55},
-        {opacity:0,transform:'translate('+dx*1.2+'vmin,'+(dy*1.2+8)+'vmin)'}
-      ],{duration:1600,delay,easing:'ease-out'}).onfinish = () => dot.remove()
-    }
-  }
-}
-document.querySelectorAll('#stars button').forEach((star,i) => {
-  star.onclick = () => {
-    $('choose').hidden = true
-    $('launch').hidden = false
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let seconds = still ? 0 : 3
-    function tick() {
-      if (seconds > 0) {
-        $('seconds').textContent = seconds--
-        wishTimer = setTimeout(tick,1000)
-        return
-      }
-      $('launch').hidden = true
-      $('sky').querySelector('small').firstChild.textContent = '1 January 2027  ✦  '
-      $('clock').textContent = '12:00 AM'
-      $('dream').textContent = dreams[i]
-      $('reveal').hidden = false
-      $('reveal').querySelector('h2').focus()
-      if (!still) fireworks()
-    }
-    tick()
-  }
-})
-
 // Original music-box arpeggios
 let audio, timer, beat = 0
 const harmony = [[50,57,64,66,73],[47,54,62,69,71],[43,55,59,66,69],[45,52,61,64,71]]
