@@ -14,8 +14,6 @@ em,h2,figcaption{font:normal 46px/1.2 script;color:#bb2146;letter-spacing:0}
 em{display:block}
 h1 em{font-size:1.52em;line-height:1.06;margin-top:.08em}
 p{font:21px/1.5 Georgia,serif;margin:0 auto 16px}
-.gift{display:block;margin:0 auto 10px;width:min(94vw,66svh,580px);padding:0;transition:.4s}
-.gift:hover{transform:rotate(4deg) scale(1.04)}
 svg{display:block;width:100%}
 .cta{display:block;margin:auto;padding:17px 32px;color:white;border-radius:40px;background:#b92043;box-shadow:0 6px 16px #95244333,inset 0 0 0 3px #b92043,inset 0 0 0 4px #ffafb470;font:18px Georgia}
 .paper,figure{max-width:630px;background:#fffdf6;padding:36px;border:1px solid #f4d4c6;box-shadow:0 10px 32px #86263718}
@@ -36,7 +34,6 @@ main{padding-top:76px;background-size:155% 100%}
 header{top:32px}
 h1{font-size:12vw}
 #cover p{font-size:17px;max-width:280px;text-wrap:balance}
-.gift{width:90vw;margin-bottom:20px}
 .paper{padding:24px 18px}
 h2{font-size:38px}
 small{font-size:10px}
@@ -102,7 +99,8 @@ summary{cursor:pointer;padding:16px}
 
 /* Summer on the coast, midnight in Manhattan */
 body{background:linear-gradient(#9ad5ec,#fff1d3 43%,#ffbd91 68%,#f6d1a4) fixed;color:#163859}
-body::before{content:"";position:fixed;inset:auto 0 0;height:54svh;background:url(coast.svg) center bottom/100% 100% no-repeat;z-index:-2}
+#coast,.night::before{position:fixed;inset:auto 0 0;height:54svh;width:100%;z-index:-2}
+.opening #coast,.night #coast{display:none}
 header{justify-content:space-between;z-index:1;font:700 23px book}
 .series{display:flex;align-items:center;gap:9px}
 .series svg{width:44px}
@@ -113,13 +111,12 @@ main{padding:86px 12px 24px}
 h1{margin:15px auto 0;font-size:clamp(48px,min(8vw,10svh),104px)}
 h1 em{color:#116396;font-size:1.48em}
 #cover p{font:italic 20px Georgia;margin:10px auto;text-wrap:balance}
-.gift{width:min(78vw,44svh,430px);filter:drop-shadow(0 12px 10px #69482933);margin:4px auto}
 .cta,#album #next{background:#ffcf38;color:#112e51;border:2px solid #fff5c2;box-shadow:0 5px 0 #183855,0 12px 20px #18385529;font:bold 16px Georgia}
 .paper,#lock{border:1px solid #fff;border-top:6px solid #ffce33;background:#fffdf5;box-shadow:0 15px 55px #16385938;border-radius:8px}
 .paper h2,.paper em{color:#135680}
 #back{background:#fff9e8de;border-radius:22px;padding:10px 18px}
 .night{background:linear-gradient(#09172e,#173863 57%,#a56576) fixed}
-.night:before{height:39svh;background-image:url(city.svg)}
+.night:before{content:"";height:39svh;background:url(city.svg) center bottom/100% 100% no-repeat}
 .night #back{background:#0d2440db;margin-top:10px}
 .night #music,.night nav button{background:#162e4b}
 .night #album h2,.night #finale h2{color:#ffdc68;text-shadow:0 3px 12px #111}
@@ -128,7 +125,7 @@ h1 em{color:#116396;font-size:1.48em}
 #finale details{background:#0c1f39da;border-radius:20px;margin-top:14px;padding:0 12px}
 #finale details[open]{padding-bottom:10px}
 @media(max-width:950px){
- body:before{height:38svh}
+ #coast{height:34svh}
  header{font-size:18px;top:18px}
  .series svg{width:30px}
  #music{font-size:12px;padding:10px}
@@ -159,7 +156,6 @@ h1 em{color:#116396;font-size:1.48em}
  #wall div:before{height:14px;top:-10px}
  main,.night main{min-height:auto;padding-top:24px}
  #cover{padding-bottom:0}
- .gift{width:min(65vw,34svh)}
  #cover h1{margin-top:10px}
 }
 
@@ -187,3 +183,44 @@ body.opening{background:#528f9f}
  @keyframes surface{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
 }
 @media(max-height:500px){#ocean button{bottom:3%;padding:10px 20px}#ocean h1{top:40%}#ocean p{top:61%}}
+
+#ocean button{width:60px;height:60px;padding:14px;border-radius:50%;background:#16465b40}
+.infinity{width:43px;margin:18px auto 0;fill:none;stroke:#154b70;stroke-width:7;stroke-linecap:round}
+#ocean .infinity{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(40vw,210px);margin:0;stroke:white;stroke-width:3;opacity:0;filter:drop-shadow(0 0 9px #fff9)}
+#cover .cta{margin-top:30px}
+#cover small,#cover h1 span{display:block}
+#cover h1{outline:none}
+@media(min-width:951px){
+ body:has(#cover:not([hidden])) #wall div{width:min(15vw,19svh)}
+ body:has(#cover:not([hidden])) #wall div:nth-child(3){left:0}
+ #house{transform:translate(230px,66px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sunrise #ocean[hidden]{display:block!important;position:fixed;inset:0;z-index:5;pointer-events:none;animation:dissolve 1.85s both}
+ .sunrise #ocean :is(h1,p,button){animation:fadeTitle .5s both}
+ .sunrise #ocean .infinity{stroke-dasharray:1;animation:trace 1.55s ease-in-out both}
+ .sunrise #sun{animation:rise 1.8s 1.8s ease-out both}
+ .sunrise #reflection{animation:fadeIn 1.4s 2.2s both}
+ .sunrise #flock{animation:fly 3s 2.9s ease-out both}
+ .sunrise #house{animation:arrive 1.35s 3.9s both}
+ .sunrise #cover{animation:none}
+ .sunrise :is(#cover small,#cover h1 span,#cover em,#cover p,#cover .cta,#cover .infinity,#wall div,header .series,#back){animation:arrive 1s var(--delay,4.9s) both}
+ .sunrise #cover h1 span{--delay:5.35s}
+ .sunrise #cover em{--delay:5.8s}
+ .sunrise #cover p{--delay:6.35s}
+ .sunrise #wall div:nth-child(1){--delay:6.8s}
+ .sunrise #wall div:nth-child(2){--delay:7.2s}
+ .sunrise #wall div:nth-child(3){--delay:7.6s}
+ .sunrise #wall div:nth-child(4){--delay:8s}
+ .sunrise #wall div:nth-child(5){--delay:8.4s}
+ .sunrise #wall div:nth-child(6){--delay:8.8s}
+ .sunrise #cover .cta{--delay:9.1s}
+ .sunrise #cover .infinity,.sunrise #back{--delay:9.45s}
+ @keyframes dissolve{0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}
+ @keyframes fadeTitle{to{opacity:0;filter:blur(9px)}}
+ @keyframes trace{0%,20%{opacity:0;stroke-dashoffset:1}35%,90%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
+ @keyframes rise{from{transform:translateY(150px)}}
+ @keyframes fly{from{opacity:0;translate:440px 45px}35%{opacity:1}65%{translate:95px -17px}to{translate:0 0}}
+ @keyframes arrive{0%{opacity:0;translate:0 15px;visibility:hidden}1%{visibility:visible}100%{opacity:1;translate:0 0;visibility:visible}}
+ @keyframes fadeIn{from{opacity:0}}
+}

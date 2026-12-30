@@ -24,7 +24,7 @@ for (const [slot,url] of wallPhotos.entries()) {
   image.alt = ''
   image.onload = () => print.append(image)
   image.src = url
-  print.textContent = ['☀','☂','✈','☾','✧','♫'][slot]
+  print.textContent = ['☀','∞','✈','☾','✧','♫'][slot]
   $('wall').append(print)
 }
 
@@ -212,6 +212,8 @@ function openPage(page) {
     if (unlocked) page = 'cover'
     else resetLock()
   }
+  const sunrise = current === 0 && page === 'cover'
+  document.body.classList.toggle('sunrise', sunrise)
   $(pages[current]).hidden = true
   current = pages.indexOf(page)
   $(page).hidden = false
@@ -254,3 +256,11 @@ $('music').onclick = () => {
   if (song.paused) startMusic()
   else song.pause()
 }
+
+// The shoreline stretches to fit the screen. Keep the rising sun circular.
+new ResizeObserver(([entry]) => {
+  const {width,height} = entry.contentRect
+  if (!width || !height) return
+  const aspect = (width/1440)/(height/540)
+  $('sunShape').setAttribute('transform','scale('+1/Math.sqrt(aspect)+' '+Math.sqrt(aspect)+')')
+}).observe($('coast'))

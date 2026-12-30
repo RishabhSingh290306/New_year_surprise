@@ -5,6 +5,34 @@
 <title>How I Met Nandani · 2027</title>
 <link rel="stylesheet" href="style.css">
 <body class="opening">
+<svg id="coast" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#79b6bf"/><stop offset="1" stop-color="#29658a"/></linearGradient>
+<pattern id="waves" width="280" height="47" patternUnits="userSpaceOnUse"><path d="M5 12h72m13 0h10m54 20h82m-199 9h22" stroke="#fff8db" stroke-width="3" opacity=".42"/></pattern>
+<g id="window" fill="#25486a" stroke="white" stroke-width="3"><rect width="31" height="50"/><path d="M15 0v50M0 23h31"/></g>
+<path id="gull" d="M0 0q23-5 39 11Q53-11 84-12Q56-5 40 18Q23 4 0 0" fill="#32617b"/>
+</defs>
+<g transform="translate(1105 225)"><g id="sunShape"><circle id="sun" r="88" fill="#fff7cd"/></g></g>
+<g id="flock"><use href="#gull" x="934" y="80"/><use href="#gull" transform="translate(1040 116) scale(.55)"/><use href="#gull" transform="translate(422 106) scale(.72)"/>
+</g>
+<path fill="#7495a2" d="M970 258Q1180 224 1260 230T1440 174V270Z"/>
+<path fill="url(#sea)" d="M0 249H1440V540H0Z"/>
+<path fill="url(#waves)" d="M0 249H1440V540H0Z"/>
+<path id="reflection" stroke="#ffdda1" stroke-width="5" stroke-linecap="round" d="M1010 255h185m-154 9h114m-87 12h112m-154 17h100m30 2h30m-108 25h73m-113 30h95m-65 42h58"/>
+<g id="house" transform="translate(35 58)">
+<path fill="#e7caa9" d="M0 70H242V240H0Z"/>
+<path fill="#304861" d="M-22 85L15 4H231L277 85Z"/>
+<path fill="#fff2d5" d="M117 236V79L188 4L260 79V236Z"/>
+<path stroke="#45546b" stroke-width="11" fill="none" d="M103 87L188-4L274 87"/>
+<use href="#window" x="171" y="53"/><use href="#window" x="15" y="95"/><use href="#window" x="65" y="95"/>
+<path fill="#547995" d="M-20 166L5 143H258L279 166Z"/>
+<path stroke="#fffce1" stroke-width="7" d="M-15 166H275M0 166v70m60-70v70m65-70v70m65-70v70m65-70v70M0 201H255M0 227H255"/>
+</g>
+<path fill="#446b68" d="M0 245Q58 204 103 262Q130 234 179 273Q300 249 420 305L0 339Z"/>
+<path fill="#f8d49f" d="M0 294Q305 276 495 328Q140 365 407 410Q944 450 1440 522V540H0Z"/>
+<path fill="none" stroke="#fff8de" stroke-width="11" d="M444 332Q150 372 407 410Q930 450 1440 522"/>
+<path fill="#27585d" d="M0 469Q41 396 112 452Q156 405 217 499Q300 458 390 540H0M1440 383Q1346 380 1318 471Q1230 420 1200 522L1090 540H1440"/>
+</svg>
 <div id="wall" aria-hidden="true"></div><header><div class="series"><svg viewBox="0 0 78 60" aria-hidden="true"><g stroke="#218acc" stroke-width="5" fill="none"><path d="M4 9h14q11 0 10 14c-3 30 25 24 23 5S11 9 12 35s42 28 47-1L62 21"/><circle cx="34" cy="34" r="10"/></g><path fill="#218acc" d="M54 31Q57 11 45 4L77 13Q65 14 60 33Z"/></svg>How I Met Nandani</div><button id="music" aria-pressed="false">♫ &nbsp; Music off</button></header>
 <audio id="song" loop preload="none" src="soundtrack.mp3?v=2"></audio>
 <main>
@@ -12,34 +40,19 @@
 <canvas id="water" aria-hidden="true"></canvas>
 <h1><span>The year</span> <span>I found</span> <span>you</span></h1>
 <p>For Nandani &nbsp; · &nbsp; 2027</p>
-<button data-page="cover">Begin our story <span aria-hidden="true">→</span></button>
+<button data-page="cover" aria-label="Begin our story"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h23m-10-10 10 10-10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<svg class="infinity" viewBox="-6 0 172 80" aria-hidden="true"><path id="loopMark" pathLength="1" d="M80 40 C52 5 40 6 31 8 A32 32 0 1 0 31 72 C50 74 64 58 80 40 S109 6 129 8 A32 32 0 1 1 129 72 C111 74 96 60 80 40"/></svg>
 </section>
 <section hidden id="cover">
 <small>Cousins Beach &nbsp; • &nbsp; Jan 1, 2027</small>
-<h1>Happy New Year,<em>Nandani</em></h1>
+<h1><span>Happy New Year,</span><em>Nandani</em></h1>
 <p>My favourite plot twist of 2026 was finding you.</p>
-<button class="gift" data-page="letter" aria-label="Open the yellow umbrella">
-<svg viewBox="0 0 420 290" aria-hidden="true">
-<defs>
-<linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff289"/><stop offset="1" stop-color="#f8a810"/></linearGradient>
-</defs>
-<g transform="rotate(-14 210 142)">
-<path d="M210 18V244a20 20 0 0 1-40 0" fill="none" stroke="#183756" stroke-width="9" stroke-linecap="round"/>
-<path fill="#de8515" d="M41 159Q210 217 379 159Q220 49 41 159"/>
-<path fill="url(#gold)" d="M41 159Q57 46 210 30Q361 40 379 159Q350 138 314 159Q269 134 210 159Q147 134 104 159Q72 139 41 159"/>
-<path fill="#ffca19" d="M41 159Q57 46 210 30Q125 54 104 159Q72 139 41 159M210 30Q293 48 314 159Q269 134 210 159Z"/>
-<path fill="#fff5af" opacity=".7" d="M115 131Q137 54 199 37Q149 62 115 131"/>
-<path stroke="#9f5b1c" stroke-width="2" fill="none" d="M206 190q40-23 18-29t-18 29q-39-14-28-25t28 25l35 18"/>
-<g transform="translate(230 186) rotate(24)">
-<rect width="78" height="49" rx="3" fill="#fffbed" stroke="#d9b587"/>
-<path d="M1 3L39 32 77 3" fill="none" stroke="#d9b587" stroke-width="2"/>
-<circle cx="39" cy="30" r="7" fill="#cb6052"/>
-</g></g></svg></button>
-<button class="cta" data-page="letter">Unlock your letter &nbsp; →</button>
+<button class="cta" data-page="letter">Unlock your letter</button>
+<svg class="infinity" viewBox="-6 0 172 80" aria-hidden="true"><use href="#loopMark"/></svg>
 </section>
 <section hidden id="lock" class="paper">
 <small>Cold open &nbsp; • &nbsp; Our daily streak</small>
-<h2>The Yellow Umbrella</h2>
+<h2>Our Little Secret</h2>
 <p>Krillion, Wordle… and now one just for us. <br><strong>Something you never want me to call you.</strong></p>
 <div id="board"></div>
 <div class="legend">🟩 Right spot &nbsp; 🟨 Wrong spot &nbsp; ⬛ Absent</div>
