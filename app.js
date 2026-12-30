@@ -13,7 +13,7 @@ const photos = [
 ]
 const notes = [
   'My favourite plot twist of 2026.',
-  '“Just friends.” Sure, babu. ♡',
+  '“Just friends.” Sure. ♡',
   'You make me smile at my phone.',
   'One beach date this year, please?',
   'Conrad has some competition.',
@@ -91,7 +91,7 @@ function play(key) {
       $('reset').hidden = false
       return message('It’s RAANU. Try again, our streak is safe!')
     }
-    message(row >= 4 ? 'R A A _ U  •  Just one letter left!' : 'It starts with R and has two A’s, babu.')
+    message(row >= 4 ? 'R A A _ U  •  Just one letter left!' : 'It starts with R and has two A’s.')
   } else if (key === 'Backspace') guess = guess.slice(0,-1)
   else if (/^[A-Z]$/.test(key) && guess.length<5) guess += key
   paint()
