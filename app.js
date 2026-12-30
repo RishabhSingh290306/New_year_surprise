@@ -200,7 +200,7 @@ function showPhoto(step) {
 }
 $('next').onclick = () => index===memories.length-1 ? openPage('finale') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
-const pages = ['cover','lock','letter','album','finale']
+const pages = ['ocean','cover','lock','letter','album','finale']
 let current = 0
 function openPage(page) {
   document.querySelector("video").pause()
@@ -215,6 +215,8 @@ function openPage(page) {
   $(pages[current]).hidden = true
   current = pages.indexOf(page)
   $(page).hidden = false
+  document.body.classList.toggle('opening',page === 'ocean')
+  updateWater()
   $('back').hidden = !current
   if (page === 'album') showPhoto(0)
   const heading = $(page).querySelector('h1,h2')

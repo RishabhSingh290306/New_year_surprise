@@ -4,11 +4,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I Met Nandani · 2027</title>
 <link rel="stylesheet" href="style.css">
-<body>
+<body class="opening">
 <div id="wall" aria-hidden="true"></div><header><div class="series"><svg viewBox="0 0 78 60" aria-hidden="true"><g stroke="#218acc" stroke-width="5" fill="none"><path d="M4 9h14q11 0 10 14c-3 30 25 24 23 5S11 9 12 35s42 28 47-1L62 21"/><circle cx="34" cy="34" r="10"/></g><path fill="#218acc" d="M54 31Q57 11 45 4L77 13Q65 14 60 33Z"/></svg>How I Met Nandani</div><button id="music" aria-pressed="false">♫ &nbsp; Music off</button></header>
 <audio id="song" loop preload="none" src="soundtrack.mp3?v=2"></audio>
 <main>
-<section id="cover">
+<section id="ocean">
+<canvas id="water" aria-hidden="true"></canvas>
+<h1><span>The year</span> <span>I found</span> <span>you</span></h1>
+<p>For Nandani &nbsp; · &nbsp; 2027</p>
+<button data-page="cover">Begin our story <span aria-hidden="true">→</span></button>
+</section>
+<section hidden id="cover">
 <small>Cousins Beach &nbsp; • &nbsp; Jan 1, 2027</small>
 <h1>Happy New Year,<em>Nandani</em></h1>
 <p>My favourite plot twist of 2026 was finding you.</p>
@@ -101,5 +107,6 @@
 </section>
 <button hidden id="back">← Back</button>
 </main>
+<script src="water.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -162,3 +162,28 @@ h1 em{color:#116396;font-size:1.48em}
  .gift{width:min(65vw,34svh)}
  #cover h1{margin-top:10px}
 }
+
+@font-face{font-family:tide;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+body.opening{background:#528f9f}
+.opening::before,.opening #wall,.opening .series{display:none}
+.opening header{justify-content:flex-end}
+.opening #music{background:#143f5229;color:white;border-color:#ffffff70}
+.opening main{display:block;padding:0}
+#ocean{width:100%;height:100svh;position:relative;overflow:hidden;isolation:isolate;color:#fffdf8;background:linear-gradient(#859ca7,#387e91);animation:none}
+#water{position:absolute;inset:-2%;width:104%;height:104%;filter:blur(2px);z-index:-1}
+#ocean h1{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:11em;margin:0;font:normal min(8.15vw,10svh,102px)/1.17 tide,serif;text-transform:uppercase;letter-spacing:.17em;text-shadow:0 2px 16px #10334d66;outline:none}
+#ocean h1 span{display:block;white-space:nowrap}
+#ocean h1 span:first-child{margin-left:2.4em}
+#ocean h1 span:nth-child(2){margin-right:4.4em}
+#ocean h1 span:last-child{margin-left:1.6em}
+#ocean p{position:absolute;top:calc(47% + min(19vw,23svh,230px));width:100%;font:italic clamp(18px,2vw,26px) Georgia;letter-spacing:.06em;text-shadow:0 1px 7px #09364d}
+#ocean button{position:absolute;bottom:9%;left:50%;translate:-50% 0;white-space:nowrap;border-radius:40px;border:1px solid #fffc;background:#103f5459;color:white;padding:15px 26px;font:16px Georgia;letter-spacing:.05em}
+#ocean button span{margin-left:10px}
+@media(prefers-reduced-motion:no-preference){
+ #ocean h1 span,#ocean p{animation:surface 1.5s both}
+ #ocean h1 span:nth-child(2){animation-delay:.28s}
+ #ocean h1 span:last-child{animation-delay:.55s}
+ #ocean p{animation-delay:.85s}
+ @keyframes surface{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
+}
+@media(max-height:500px){#ocean button{bottom:3%;padding:10px 20px}#ocean h1{top:40%}#ocean p{top:61%}}
