@@ -207,7 +207,7 @@ function showPhoto(step) {
 }
 $('next').onclick = () => index===photos.length-1 ? openPage('finale') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
-const pages = ['cover','lock','letter','quiz','album','finale']
+const pages = ['cover','lock','letter','album','finale']
 let current = 0
 function openPage(page) {
   document.querySelector("video").pause()
@@ -259,92 +259,3 @@ $('music').onclick = () => {
   if (song.paused) startMusic()
   else song.pause()
 }
-
-const rounds = [
-  ['What was your official explanation for all that flirting?',
-    ['“It’s a group project.”','“We’re just friends.”','“Blame the weather.”'],1,
-    'Just friends. With some very suspicious smiling at our phones.'],
-  ['You say “Bacardi Orange.” What do I call it?',
-    ['Fanta','Rasna','Tang'],2,
-    'I’m never going to see a packet of Tang without thinking of you.'],
-  ['We’re in Delhi and you’re styling me for our first date. Which market are we heading to?',
-    ['Janpath','Sarojini Nagar','Khan Market'],0,
-    'You pick my outfit. I’ll carry the bags and try to keep up.'],
-  ['Who would I have to distract to get your full attention at Cousins Beach?',
-    ['Conrad','Barney','Ted'],0,
-    'Conrad gets the summer. Can I have the other three seasons?'],
-  ['What’s our little daily ritual?',
-    ['Trading playlists','A midnight movie','Krillion and Wordle'],2,
-    'Even when the puzzles are terrible, I look forward to doing them with you.'],
-  ['I need to train for a full day of carrying your shopping bags. Which of your hobbies should I join you for?',
-    ['Painting','Working out','Pottery'],1,
-    'Be gentle on my first gym day. I still need enough strength to open the door for you.'],
-  ['Conrad wins favourite character. But which show gets your all-time number one spot?',
-    ['The Summer I Turned Pretty','Friends','How I Met Your Mother'],2,
-    'That’s why the story of how I met you starts with a yellow umbrella.'],
-  ['Which pair belongs on your Taylor Swift playlist?',
-    ['“Style” and “Lover”','“The Way I Loved You” and “Call It What You Want”','“August” and “Red”'],1,
-    '“Call It What You Want” feels especially fitting for us.'],
-  ['What did I hide your letter under?',
-    ['A blue French horn','A beach towel','A yellow umbrella'],2,
-    'Ted had his umbrella. I had the last little bit of 2026.'],
-  ['What streak am I secretly hoping we keep all year?',
-    ['Starting and ending 2027 together','Me never saying Raanu again','You going a year without mentioning Conrad'],0,
-    'I want to be there next December, laughing about the year we had.']
-]
-let round, score, streak, best
-function startQuiz() {
-  round = score = streak = best = 0
-  $('replay').hidden = true
-  $('skip').hidden = false
-  renderRound()
-}
-function renderRound() {
-  const [prompt,answers,correct,note] = rounds[round]
-  $('progress').textContent = 'Question '+(round+1)+' / '+rounds.length+'   •   🔥 '+streak+' in a row'
-  $('question').textContent = prompt
-  $('reaction').textContent = ''
-  $('advance').hidden = true
-  $('options').replaceChildren()
-  answers.forEach((answer,i) => {
-    const btn = document.createElement('button')
-    btn.textContent = answer
-    btn.onclick = () => {
-      const hit = i === correct
-      if (hit) score++
-      streak = hit ? streak+1 : 0
-      best = Math.max(streak,best)
-      for (const option of $('options').children) option.disabled = true
-      const right = $('options').children[correct]
-      right.className = 'right'
-      right.textContent = '✓ '+right.textContent
-      if (!hit) btn.className = 'wrong'
-      $('progress').textContent = score+' / '+(round+1)+' correct   •   🔥 '+streak+' in a row'
-      $('reaction').textContent = (hit ? 'You got it! ' : 'My answer was “'+answers[correct]+'”. ')+note
-      $('advance').textContent = round+1===rounds.length ? 'See our score →' : 'Next question →'
-      $('advance').hidden = false
-      $('advance').focus()
-    }
-    $('options').append(btn)
-  })
-}
-$('advance').onclick = () => {
-  if (round===rounds.length) return openPage('album')
-  round++
-  if (round < rounds.length) renderRound()
-  else {
-    $('progress').textContent = score+' / '+rounds.length+' correct • Best streak '+best
-    $('question').textContent = 'Your prize? One date with me.'
-    $('reaction').textContent = 'How about a Janpath date? You style me, I buy us fries, and we see how long we can keep a straight face saying “just friends.”'
-    $('options').replaceChildren()
-    $('advance').textContent = 'Run down Memory Lane →'
-    $('skip').hidden = true
-    $('replay').hidden = false
-  }
-  $('question').focus()
-}
-$('replay').onclick = () => {
-  startQuiz()
-  $('question').focus()
-}
-startQuiz()
