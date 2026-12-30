@@ -33,7 +33,7 @@
 <path fill="none" stroke="#fff8de" stroke-width="11" d="M444 332Q150 372 407 410Q930 450 1440 522"/>
 <path fill="#27585d" d="M0 469Q41 396 112 452Q156 405 217 499Q300 458 390 540H0M1440 383Q1346 380 1318 471Q1230 420 1200 522L1090 540H1440"/>
 </svg>
-<canvas id="pool" aria-hidden="true"></canvas>
+
 <div id="wall" aria-hidden="true"></div><header><div class="series"><svg viewBox="0 0 78 60" aria-hidden="true"><g stroke="#218acc" stroke-width="5" fill="none"><path d="M4 9h14q11 0 10 14c-3 30 25 24 23 5S11 9 12 35s42 28 47-1L62 21"/><circle cx="34" cy="34" r="10"/></g><path fill="#218acc" d="M54 31Q57 11 45 4L77 13Q65 14 60 33Z"/></svg>How I Met Nandani</div><button id="music" aria-pressed="false">♫ &nbsp; Music off</button></header>
 <audio id="song" loop preload="none" src="soundtrack.mp3?v=2"></audio>
 <main>
@@ -74,39 +74,35 @@
 <p>I keep thinking about our first proper date. I’m excited for that, but also for the hundred little ordinary days after it. I want to hear all about your day, steal your fries and laugh with you until we forget what started it.</p>
 <p>We can take our time figuring out what to call this. I’m just so happy I get to start 2027 with you.</p>
 <em>With love, Rishabh</em>
-<button class="cta" data-page="album">Run down Memory Lane →</button>
+<button class="cta" data-page="album">Play our Krillion Dive →</button>
 </section>
 <section hidden id="album">
-<small>Episode 02 &nbsp; • &nbsp; Poolside at Cousins</small>
-<h2>Memory Lane</h2>
-<div id="lane">
-<svg viewBox="0 0 420 430" aria-label="Rishabh running to Nandani’s photos">
-<g id="track">
-<g stroke="#ccfff9" stroke-opacity=".58" stroke-width="36">
-<path id="route" fill="none"/>
-<use href="#route" stroke="#ffffff" stroke-opacity=".95" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/>
-</g>
-<g id="prints"></g>
-</g>
-<g id="runner">
-<g id="boy" stroke-linecap="round" stroke-linejoin="round">
-<ellipse cy="2" rx="16" ry="3" fill="#433e3526"/>
-<g stroke="#273750" stroke-width="7">
-<path class="leg" d="M0-17L-4-7L-11-9"/>
-<path class="leg other" d="M0-17L6-10L7-3"/>
-</g>
-<path stroke="#ae5229" stroke-width="6" d="M-3-29L-13-22"/>
-<path fill="#ed873b" d="M-10-15Q-11-36 1-35Q11-35 9-15Z"/>
-<text y="-20" x="-4" fill="white" font-size="11">R</text>
-<path stroke="#de692f" fill="none" stroke-width="6" d="M6-29L12-23L17-27"/>
-<circle cy="-44" r="14" fill="#dc955f"/>
-<path fill="#37251f" d="M-13-37Q-22-46-14-54L-18-59L-9-58Q-4-66 7-60Q19-60 16-49Q10-47 6-52Q2-45-9-45L-10-38Z"/>
-<circle cx="8" cy="-44" r="1.7"/><circle cx="-3" cy="-44" r="1.7"/>
-<path d="M1-39q3 3 6 0" fill="none" stroke="#542d22" stroke-width="1.6"/>
-</g></g></svg>
-<div id="note" hidden aria-live="polite"></div>
+<canvas id="oceanGame" aria-hidden="true"></canvas>
+<div id="surface">
+<h2>KRILLION</h2>
+<div class="sub">NANDANI’S MEMORY DIVE</div>
+<p>7 prompts · 15 seconds each · 8 memories</p>
+<div class="launch">
+<details><summary>How to play</summary>Type one answer before time runs out. Each prompt has a custom list. Inside jokes sink deepest! Every dive reveals a photo, even if you pass.</details>
+<button id="begin">▼ Begin descent ▼</button>
 </div>
-<nav><button id="prev" aria-label="Previous photo">←</button><span id="count"></span><button id="next">Next photo →</button></nav>
+</div>
+<div hidden id="underwater">
+<div class="hud"><div>Depth<output id="depth"></output></div><div id="round"></div><div>Score<output id="score"></output></div></div>
+<form id="prompt">
+<div id="clock"></div>
+<label for="response" id="clue"></label>
+<div class="entry"><input id="response" placeholder="Your answer" maxlength="60" autocomplete="off" required><button> Dive ↓ </button></div>
+<button id="pass" type="button">Pass</button>
+</form>
+<div hidden id="catch" aria-live="polite">
+<div id="rating"></div>
+<button id="snapshot" aria-label="Enlarge memory"><img id="memory" alt="Nandani"><span id="fallback" hidden>♡</span></button>
+<p id="caption"></p>
+<button id="deeper"></button>
+<button id="again" hidden>Replay dive</button>
+</div>
+</div>
 <dialog id="zoom"><button id="close">Close ×</button><img id="full" alt="Nandani"><p id="fullnote"></p></dialog>
 </section>
 <section hidden id="finale">
@@ -123,4 +119,5 @@
 </main>
 <script src="water.js"></script>
 <script src="app.js"></script>
+<script src="dive.js"></script>
 </body></html>

@@ -46,11 +46,6 @@ small,h2,em,figcaption{color:#325c57}
 .cta{background:#284e49;box-shadow:0 5px 12px #20342d30}
 button:disabled{opacity:.35;cursor:default;transform:none}
 #reset{padding:16px;text-decoration:underline}
-.running .leg{transform-origin:0 -17px;animation:stride .22s alternate infinite}
-.running .other{animation-direction:alternate-reverse}
-.running{animation:bounce .22s infinite alternate}
-@keyframes stride{to{transform:rotate(-48deg)}from{transform:rotate(48deg)}}
-@keyframes bounce{to{transform:translateY(-5px)}}
 @media(max-width:950px){
 #cover{background:radial-gradient(ellipse,#f7f3e8 40%,transparent 75%)}
 }
@@ -72,22 +67,11 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 .night main{background:radial-gradient(#ffda94 1px,transparent 1.5px) 0 0/89px 101px,radial-gradient(#ffffff78 1px,transparent 1px) 16px 15px/56px 78px;padding:76px 0 10px}
 .night #music,.night nav button{background:#302b50;border-color:#ffdc99}
 .night #back{margin-top:0}
-#album{width:min(96vw,63svh,570px)}
-#album small{color:#ffda94;font-size:11px;letter-spacing:2px}
-#album h2{font-size:clamp(40px,7svh,72px);color:#fff6dd;margin:8px auto 0}
-#lane{position:relative;overflow:hidden;container-type:inline-size;mask-image:linear-gradient(transparent,#000 10% 88%,transparent)}
-#prints g{cursor:zoom-in}
-#note{position:absolute;top:21%;right:3%;width:46%;padding:4% 2%;font:600 6.2cqw/1.06 book;background:#fff7df;color:#36284e;rotate:3deg;border-radius:18px 18px 18px 0;animation:appear .48s ease-out}
-#note.left{left:3%;rotate:-3deg;border-radius:18px 18px 0 18px}
-.spark{position:absolute;top:45%;background:radial-gradient(circle at 30% 25%,white 8%,transparent 25%);border:1px solid #fff9;box-shadow:inset 0 -2px 4px #bcffffaa;width:12px;height:12px;border-radius:50%;pointer-events:none}
-#album nav{margin:0 auto 8px}
-#album #next{background:#ffda94;color:#302344;font:bold 15px Arial;padding:14px 18px}
 #zoom{width:min(94vw,580px);background:#fff8e8;border:0;border-radius:12px;color:#36284e}
 #zoom::backdrop{background:#090820da}
 #zoom img{height:70svh;background:transparent}
 #zoom button{padding:10px}
 #zoom p{margin:10px auto}
-@media(prefers-reduced-motion:reduce){#note,.running,.running .leg{animation:none}}
 
 
 #finale{width:min(91vw,60svh,540px)}
@@ -111,7 +95,7 @@ main{padding:86px 12px 24px}
 h1{margin:15px auto 0;font-size:clamp(48px,min(8vw,10svh),104px)}
 h1 em{color:#116396;font-size:1.48em}
 #cover p{font:italic 20px Georgia;margin:10px auto;text-wrap:balance}
-.cta,#album #next{background:#ffcf38;color:#112e51;border:2px solid #fff5c2;box-shadow:0 5px 0 #183855,0 12px 20px #18385529;font:bold 16px Georgia}
+.cta{background:#ffcf38;color:#112e51;border:2px solid #fff5c2;box-shadow:0 5px 0 #183855,0 12px 20px #18385529;font:bold 16px Georgia}
 .paper,#lock{border:1px solid #fff;border-top:6px solid #ffce33;background:#fffdf5;box-shadow:0 15px 55px #16385938;border-radius:8px}
 .paper h2,.paper em{color:#135680}
 #back{background:#fff9e8de;border-radius:22px;padding:10px 18px}
@@ -121,7 +105,6 @@ h1 em{color:#116396;font-size:1.48em}
 .night #music,.night nav button{background:#162e4b}
 .night #finale h2{color:#ffdc68;text-shadow:0 3px 12px #111}
 .night #finale small{color:#fff}
-#note{color:#193b5c;background:#fff3c4}
 #finale details{background:#0c1f39da;border-radius:20px;margin-top:14px;padding:0 12px}
 #finale details[open]{padding-bottom:10px}
 @media(max-width:950px){
@@ -132,7 +115,7 @@ h1 em{color:#116396;font-size:1.48em}
  h1{font-size:min(12vw,9svh)}
  #cover p{font-size:17px;max-width:70vw}
  #cover{padding-bottom:8vh}
- #cover small,#album small{letter-spacing:1.5px}
+ #cover small{letter-spacing:1.5px}
  #lock h2{font-size:32px}
 }
 
@@ -225,15 +208,52 @@ body.opening{background:#528f9f}
  @keyframes fadeIn{from{opacity:0}}
 }
 
-#pool,.poolside #coast{display:none}
-.poolside{background:#137f98;color:#fff}
-.poolside #pool{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:-2}
-.poolside .series,.poolside #album h2{color:white;text-shadow:0 2px 9px #034663aa}
-.poolside #album small{color:white;text-shadow:0 1px 4px #003f5e}
-.poolside #album h2{outline:none;font-size:clamp(46px,8svh,80px)}
-.poolside #music,.poolside #prev,.poolside #back{background:#07516acf;color:white;border:1px solid #ffffff91}
-.poolside #back{margin-top:8px}
-.poolside #count{font:16px Georgia;text-shadow:0 1px 5px #003451}
-.poolside #note{background:#f6fffced;box-shadow:0 8px 16px #07465b33;border:2px solid white;color:#114863}
-.poolside #lane{filter:drop-shadow(0 6px 5px #02586c45)}
-.poolside #album #next{background:#fff4c4;color:#10445a;box-shadow:0 4px 0 #126a81}
+@font-face{font-family:pixel;src:url(fonts/vt323-latin-400-normal.woff2)}
+.diving #coast,.diving #wall,.diving .series{display:none}
+.diving{background:#060e1a;color:#effbff}
+.diving header{justify-content:flex-end;top:12px;padding:0 12px;pointer-events:none}
+.diving #music,.diving #back{pointer-events:auto;background:#081b32de;color:#d4f5ff;border:1px solid #608398;border-radius:0;font:18px pixel;padding:8px 12px}
+.diving #back{position:absolute;left:12px;top:12px;margin:0}
+.diving main{display:block;padding:0}
+#album{font:22px pixel;min-height:100svh;animation:none}
+#album button,#album input{font:inherit}
+#album h2{font:normal min(16vw,15svh,138px)/1 pixel;color:white;letter-spacing:.04em;text-shadow:-.045em .04em #ff4983,.045em -.04em #31dafa;margin:0;outline:none}
+#oceanGame{position:fixed;inset:0;height:100%;image-rendering:pixelated;width:100%;z-index:-1}
+#album:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#00172e14 2px 3px)}
+#surface{padding:17svh 12px 0;color:#193d62}
+#surface .sub{letter-spacing:.18em;color:#006989;font-size:clamp(18px,3.6svh,34px);margin-top:16px}
+#surface p{font:clamp(16px,2.6svh,24px) pixel;margin:20px auto;max-width:90vw}
+.launch{position:absolute;bottom:7svh;width:min(90vw,610px);left:50%;translate:-50%;text-align:left;color:#c3eafa}
+.launch details{font-size:19px;padding:10px}
+.launch details[open]{background:#091932f5}
+.launch summary{cursor:pointer;letter-spacing:.1em;text-transform:uppercase}
+#album #begin,#album #deeper{background:#0b1931;border:3px solid #49e5fc;color:white;box-shadow:0 5px #113953;text-transform:uppercase;letter-spacing:.12em;width:100%;padding:17px 4px;font-size:clamp(22px,4svh,34px)}
+#underwater{width:min(92vw,540px);margin:auto;padding:64px 0 24px}
+.hud{display:flex;align-items:center;justify-content:space-between;background:#081729ee;padding:9px 16px;text-transform:uppercase;letter-spacing:.06em;font-size:18px}
+.hud output{display:block;font-size:26px;color:#51f0ff}
+.hud div:last-child output,#rating{color:#ff6899}
+#prompt,#catch{background:#0b1830f5;border:1px solid #345577;box-shadow:0 8px 0 #04112670;padding:18px;margin:clamp(18px,5svh,60px) auto 0}
+#prompt{margin-top:12svh}
+#clue{display:block;font-size:clamp(26px,4svh,38px);line-height:1.06}
+#clock{color:#ffdf85;font-size:32px;margin-bottom:10px}
+.entry{display:flex;margin:22px 0 8px}
+.entry input{min-width:0;flex:1;background:#071226;color:white;border:2px solid #43def7;padding:12px}
+.entry button{background:#ff628b;color:#10182f;padding:0 16px}
+#album #pass,#album #again{color:#b5d9f9;padding:10px}
+#rating{font-size:28px;text-transform:uppercase;letter-spacing:.06em}
+#album #snapshot{display:block;margin:12px auto;padding:0;cursor:zoom-in;opacity:1}
+#memory{display:block;max-width:100%;width:auto;max-height:39svh;height:auto;border:5px solid #fff9e9}
+#fallback{display:block;font:80px book;color:#ff6688}
+#caption{font:26px/1.05 pixel;margin:16px auto}
+#album #deeper{font-size:22px;padding:12px}
+@media(max-height:510px){
+ #surface{padding-top:12svh}
+ #surface p,#surface .sub{margin:5px auto}
+ .launch{bottom:3svh}
+ #prompt{margin-top:12px}
+}
+#album #begin{font-size:clamp(17px,5.6vw,32px);white-space:nowrap}
+#surface .sub{letter-spacing:.12em;font-size:clamp(17px,5vw,32px)}
+.hud output{text-transform:none}
+#catch{position:relative}
+#catch::before{content:'';position:absolute;left:10px;top:-14px;width:34px;height:34px;background:var(--shrimp) center/contain no-repeat;image-rendering:pixelated}

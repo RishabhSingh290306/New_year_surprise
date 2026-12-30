@@ -117,96 +117,12 @@ document.addEventListener('keydown',e => {
 })
 $('reset').onclick = resetLock
 
-// Photos and runner share a single moving coordinate system.
-const route = $('route')
-const stops = [0]
-const stride = 390
-let path = 'M100 0'
-memories.forEach(({url,caption},i) => {
-  const y = (i+1)*stride
-  const right = i%2
-  const x = right ? 194 : 226
-  const bend = right ? 22 : 398
-  path += ' C'+[bend,y-300,bend,y-80,x,y].join(' ')
-  route.setAttribute('d',path)
-  stops.push(route.getTotalLength())
-  const photo = document.createElementNS(route.namespaceURI,'g')
-  photo.setAttribute('transform','translate('+(right?235:15)+' '+(y-254)+') rotate('+(right?4:-4)+' 85 128)')
-  photo.innerHTML = `
-    <rect width="170" height="270" rx="4" fill="#fff9e9"/>
-    <rect x="7" y="7" width="156" height="242" fill="#39345a"/>
-    <text x="85" y="150" font-size="55" text-anchor="middle" fill="#ffcf83">✧</text>
-    <image href="${url}" x="7" y="7" width="156" height="242" preserveAspectRatio="xMidYMid meet"/>
-    <rect x="52" y="-8" width="66" height="20" fill="#f7ca82" opacity=".8"/>
-    <text x="85" y="264" fill="#352944" font-size="12" text-anchor="middle">Tap to enlarge</text>`
-  photo.querySelector("image").onerror = () => {
-    photo.querySelector("image")?.remove()
-    photo.querySelector("text:last-child").textContent = "Cousins Beach • 2027"
-    photo.style.cursor = "default"
-    photo.onclick = null
-  }
-  photo.onclick = () => {
-    if (i !== index || moving) return
-    $('full').src = url
-    $('fullnote').textContent = caption
-    $('zoom').showModal()
-  }
-  $('prints').append(photo)
-})
-$('close').onclick = () => $('zoom').close()
-let index = 0
-let frame, moving
-function showPhoto(step) {
-  if (moving) return
-  moving = true
-  const start = step ? stops[index+1] : stops[index]
-  index += step
-  const end = stops[index+1]
-  $('prev').disabled = $('next').disabled = true
-  $('note').hidden = true
-  $('count').textContent = 'Running…'
-  const began = performance.now()
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  $('boy').classList.add('running')
-  function move(time) {
-    const t = still ? 1 : Math.min(1, Math.max(0,(time-began)/1450))
-    const point = route.getPointAtLength(start+(end-start)*t*t*(3-2*t))
-    $('track').setAttribute('transform','translate(0 '+(327-point.y)+')')
-    $('runner').setAttribute('transform','translate('+point.x+' 327) scale('+(index%2?1.16:-1.16)+' 1.16)')
-    if (t<1) {
-      frame = requestAnimationFrame(move)
-      return
-    }
-    moving = false
-    $('boy').classList.remove('running')
-    $('note').textContent = memories[index].caption
-    $('note').classList.toggle('left',!!(index%2))
-    $('note').hidden = false
-    $('count').textContent = (index+1)+' / '+memories.length
-    $('prev').disabled = index===0
-    $('next').disabled = false
-    $('next').textContent = index===memories.length-1 ? 'Season finale ▶' : 'Next photo →'
-    if (!still) {
-      for (let n=0;n<32;n++) {
-        const spark = document.createElement('span')
-        spark.className = 'spark'
-        spark.style.left = index%2 ? '74%' : '26%'
-        $('lane').append(spark)
-        spark.animate([{transform:'scale(1)'},{transform:'translate('+Math.cos(n)*185+'px,'+Math.sin(n)*185+'px) scale(0)',opacity:0}],{duration:700+n*15}).onfinish=()=>spark.remove()
-      }
-    }
-  }
-  frame = requestAnimationFrame(move)
-}
-$('next').onclick = () => index===memories.length-1 ? openPage('finale') : showPhoto(1)
-$('prev').onclick = () => showPhoto(-1)
 const pages = ['ocean','cover','lock','letter','album','finale']
 let current = 0
 function openPage(page) {
   document.querySelector("video").pause()
-  cancelAnimationFrame(frame)
-  moving = false
-  document.body.classList.toggle('poolside',page === 'album')
+  if (pages[current] === "album") dive.leave()
+  document.body.classList.toggle('diving',page === 'album')
   document.body.classList.toggle('night',page === 'finale')
   if (page === 'letter' && !unlocked) page = 'lock'
   if (page === 'lock') {
@@ -221,7 +137,7 @@ function openPage(page) {
   document.body.classList.toggle('opening',page === 'ocean')
   updateWater()
   $('back').hidden = !current
-  if (page === 'album') showPhoto(0)
+  if (page === 'album') dive.enter()
   const heading = $(page).querySelector('h1,h2')
   heading.tabIndex = -1
   heading.focus({preventScroll:true})
