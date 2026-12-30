@@ -1,36 +1,29 @@
-const photos = [
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661313/Screenshot_20261231_012946_Instagram_fdi6cz.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/Screenshot_20261216_220925_WhatsApp_z9ohfo.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/Screenshot_20261216_183857_WhatsApp_ki2nns.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/20261223_161654_szetal.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/VID-20261127-WA0017_1_ybhsfe.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661308/Screenshot_20261231_012958_Instagram_psjpxc.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screen_Recording_20261219_171220_WhatsApp_k11qeu.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013018_Instagram_lod60p.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013304_Instagram_uujejw.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013108_Instagram_ucup6g.jpg",
-  "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013032_Instagram_meqf3q.jpg"
+const memories = [
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661313/Screenshot_20261231_012946_Instagram_fdi6cz.jpg",
+    caption: "My favourite plot twist of 2026." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798666505/VID-20261127-WA0017_2_wqtl6i.jpg",
+    caption: "Just friends? Yeah, sure." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661308/Screenshot_20261231_012958_Instagram_psjpxc.jpg",
+    caption: "The Summer I Turned Pretty? You, all year." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screen_Recording_20261219_171220_WhatsApp_k11qeu.jpg",
+    caption: "Me trying to flirt with you on one brain cell 😭" },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013018_Instagram_lod60p.jpg",
+    caption: "There goes my serious face again." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013032_Instagram_meqf3q.jpg",
+    caption: "My favourite reason to check my phone." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screenshot_20261231_013005_Instagram_vt85oc.jpg",
+    caption: "Janpath called. They want their cover girl back." },
+  { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/VID-20261127-WA0017_1_ybhsfe.jpg",
+    caption: "Conrad, did you code her a whole website? Didn’t think so." }
 ]
-const notes = [
-  'My favourite plot twist of 2026.',
-  '“Just friends.” Sure. ♡',
-  'You make me smile at my phone.',
-  'Cousins Beach, you, me, and one very long summer.',
-  'Conrad has some competition.',
-  'The Summer I Turned Pretty? You, all year.',
-  'I’d bring you a blue French horn. Or fries. Probably both.',
-  'Call It What You Want. I call it luck.',
-  'Yes, you’re getting pampered again.',
-  'My shweetu, even on the grumpy days.',
-  'Here’s to a whole album of us next year.'
-]
+const wallPhotos = [memories[0].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/20261223_161654_szetal.jpg", memories[2].url, memories[4].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013304_Instagram_uujejw.jpg", memories[5].url]
 const $ = id => document.getElementById(id)
-for (const [slot,i] of [0,3,5,7,8,10].entries()) {
+for (const [slot,url] of wallPhotos.entries()) {
   const print = document.createElement('div')
   const image = new Image()
   image.alt = ''
   image.onload = () => print.append(image)
-  image.src = photos[i]
+  image.src = url
   print.textContent = ['☀','☂','✈','☾','✧','♫'][slot]
   $('wall').append(print)
 }
@@ -129,7 +122,7 @@ const route = $('route')
 const stops = [0]
 const stride = 390
 let path = 'M100 0'
-photos.forEach((url,i) => {
+memories.forEach(({url,caption},i) => {
   const y = (i+1)*stride
   const right = i%2
   const x = right ? 194 : 226
@@ -155,7 +148,7 @@ photos.forEach((url,i) => {
   photo.onclick = () => {
     if (i !== index || moving) return
     $('full').src = url
-    $('fullnote').textContent = notes[i]
+    $('fullnote').textContent = caption
     $('zoom').showModal()
   }
   $('prints').append(photo)
@@ -186,13 +179,13 @@ function showPhoto(step) {
     }
     moving = false
     $('boy').classList.remove('running')
-    $('note').textContent = notes[index]
+    $('note').textContent = memories[index].caption
     $('note').classList.toggle('left',!!(index%2))
     $('note').hidden = false
-    $('count').textContent = (index+1)+' / '+photos.length
+    $('count').textContent = (index+1)+' / '+memories.length
     $('prev').disabled = index===0
     $('next').disabled = false
-    $('next').textContent = index===photos.length-1 ? 'Season finale ▶' : 'Next photo →'
+    $('next').textContent = index===memories.length-1 ? 'Season finale ▶' : 'Next photo →'
     if (!still) {
       for (let n=0;n<32;n++) {
         const spark = document.createElement('span')
@@ -205,7 +198,7 @@ function showPhoto(step) {
   }
   frame = requestAnimationFrame(move)
 }
-$('next').onclick = () => index===photos.length-1 ? openPage('finale') : showPhoto(1)
+$('next').onclick = () => index===memories.length-1 ? openPage('finale') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
 const pages = ['cover','lock','letter','album','finale']
 let current = 0
