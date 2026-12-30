@@ -118,6 +118,7 @@ document.addEventListener('keydown',e => {
   if (e.key === 'Enter' && !$('keys').contains(e.target) && e.target.tagName==='BUTTON') return
   if (/^[a-z]$/i.test(e.key) || ['Enter','Backspace'].includes(e.key)) {
     e.preventDefault()
+    if (/^[a-z]$/i.test(e.key) && e.target.tagName==='BUTTON') document.querySelector('#lock h2').focus({preventScroll:true})
     play(e.key.length===1 ? e.key.toUpperCase() : e.key)
   }
 })
@@ -206,7 +207,7 @@ function showPhoto(step) {
 }
 $('next').onclick = () => index===photos.length-1 ? openPage('finale') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
-const pages = ['cover','lock','letter','album','finale']
+const pages = ['cover','lock','letter','quiz','album','finale']
 let current = 0
 function openPage(page) {
   document.querySelector("video").pause()
@@ -229,37 +230,109 @@ function openPage(page) {
   scrollTo(0,0)
 }
 document.querySelectorAll('[data-page]').forEach(btn => {
-  btn.onclick = () => openPage(btn.dataset.page)
+  btn.onclick = () => {
+    if (current === 0 && !musicChosen) startMusic()
+    openPage(btn.dataset.page)
+  }
 })
 $('back').onclick = () => openPage(pages[current-1])
-// Original music-box arpeggios
-let audio, timer, beat = 0
-const harmony = [[50,57,64,66,73],[47,54,62,69,71],[43,55,59,66,69],[45,52,61,64,71]]
-function chime() {
-  const chord = harmony[Math.floor(beat/8)%4]
-  const note = chord[[0,2,3,1,4,3,2,1][beat++%8]]
-  const voice = audio.createOscillator()
-  const volume = audio.createGain()
-  const now = audio.currentTime
-  voice.frequency.value = 440*2**((note-69)/12)
-  volume.gain.setValueAtTime(0,now)
-  volume.gain.linearRampToValueAtTime(.07,now+.04)
-  volume.gain.exponentialRampToValueAtTime(.0001,now+2.6)
-  voice.connect(volume).connect(audio.destination)
-  voice.start()
-  voice.stop(now+2.7)
+
+const song = $('song')
+let musicChosen = false
+song.volume = .32
+function updateMusic() {
+  $('music').textContent = song.paused ? '♫ Music off' : '♫ Music on'
+  $('music').setAttribute('aria-pressed',String(!song.paused))
 }
-$('music').onclick = async () => {
-  audio ||= new AudioContext()
-  if (timer) {
-    clearInterval(timer)
-    timer = null
-    await audio.suspend()
-  } else {
-    await audio.resume()
-    chime()
-    timer = setInterval(chime,440)
+song.onplay = song.onpause = updateMusic
+async function startMusic() {
+  musicChosen = true
+  try {
+    await song.play()
+  } catch {
+    updateMusic()
+    $('music').textContent = '♫ Tap to retry'
   }
-  $('music').textContent = timer ? '♫   Music on' : '♫   Music off'
-  $('music').setAttribute('aria-pressed',String(!!timer))
 }
+$('music').onclick = () => {
+  musicChosen = true
+  if (song.paused) startMusic()
+  else song.pause()
+}
+
+const rounds = [
+  ['What was your official explanation for all that flirting?',
+    ['“It’s a group project.”','“We’re just friends.”','“Blame the weather.”'],1,
+    'Just friends. With some very suspicious smiling at our phones.'],
+  ['Who would I have to distract to get your full attention at Cousins Beach?',
+    ['Conrad','Barney','Ted'],0,
+    'Conrad gets the summer. Can I have the other three seasons?'],
+  ['What’s our little daily ritual?',
+    ['Trading playlists','A midnight movie','Krillion and Wordle'],2,
+    'Even when the puzzles are terrible, I look forward to doing them with you.'],
+  ['Which pair belongs on your Taylor Swift playlist?',
+    ['“Style” and “Lover”','“The Way I Loved You” and “Call It What You Want”','“August” and “Red”'],1,
+    '“Call It What You Want” feels especially fitting for us.'],
+  ['What did I hide your letter under?',
+    ['A blue French horn','A beach towel','A yellow umbrella'],2,
+    'Ted had his umbrella. I had the last little bit of 2026.'],
+  ['What streak am I secretly hoping we keep all year?',
+    ['Starting and ending 2027 together','Me never saying Raanu again','You going a year without mentioning Conrad'],0,
+    'I want to be there next December, laughing about the year we had.']
+]
+let round, score, streak, best
+function startQuiz() {
+  round = score = streak = best = 0
+  $('replay').hidden = true
+  $('skip').hidden = false
+  renderRound()
+}
+function renderRound() {
+  const [prompt,answers,correct,note] = rounds[round]
+  $('progress').textContent = 'Question '+(round+1)+' / '+rounds.length+'   •   🔥 '+streak+' in a row'
+  $('question').textContent = prompt
+  $('reaction').textContent = ''
+  $('advance').hidden = true
+  $('options').replaceChildren()
+  answers.forEach((answer,i) => {
+    const btn = document.createElement('button')
+    btn.textContent = answer
+    btn.onclick = () => {
+      const hit = i === correct
+      if (hit) score++
+      streak = hit ? streak+1 : 0
+      best = Math.max(streak,best)
+      for (const option of $('options').children) option.disabled = true
+      const right = $('options').children[correct]
+      right.className = 'right'
+      right.textContent = '✓ '+right.textContent
+      if (!hit) btn.className = 'wrong'
+      $('progress').textContent = score+' / '+(round+1)+' correct   •   🔥 '+streak+' in a row'
+      $('reaction').textContent = (hit ? 'You got it! ' : 'My answer was “'+answers[correct]+'”. ')+note
+      $('advance').textContent = round+1===rounds.length ? 'See our score →' : 'Next question →'
+      $('advance').hidden = false
+      $('advance').focus()
+    }
+    $('options').append(btn)
+  })
+}
+$('advance').onclick = () => {
+  if (round===rounds.length) return openPage('album')
+  round++
+  if (round < rounds.length) renderRound()
+  else {
+    $('progress').textContent = score+' / '+rounds.length+' correct • Best streak '+best
+    $('question').textContent = 'Your prize? One date with me.'
+    $('reaction').textContent = 'You pick the place. I’ll bring the fries and try very hard to act like we’re “just friends.”'
+    $('options').replaceChildren()
+    $('advance').textContent = 'Run down Memory Lane →'
+    $('skip').hidden = true
+    $('replay').hidden = false
+  }
+  $('question').focus()
+}
+$('replay').onclick = () => {
+  startQuiz()
+  $('question').focus()
+}
+startQuiz()
