@@ -89,7 +89,7 @@ function play(key) {
     guess = ''
     if (row === 6) {
       $('reset').hidden = false
-      return message('It’s RAANU. Try again, our streak is safe!')
+      return message('It’s Raanu. Try again, our streak is safe!')
     }
     message(row >= 4 ? 'R A A _ U  •  Just one letter left!' : 'It starts with R and has two A’s.')
   } else if (key === 'Backspace') guess = guess.slice(0,-1)
