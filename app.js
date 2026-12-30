@@ -6,15 +6,15 @@ const memories = [
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661308/Screenshot_20261231_012958_Instagram_psjpxc.jpg",
     caption: "The Summer I Turned Pretty? You, all year." },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screen_Recording_20261219_171220_WhatsApp_k11qeu.jpg",
-    caption: "Me trying to flirt with you on one brain cell 😭" },
+    caption: "I said “Raanu” and chose violence. 😭" },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013018_Instagram_lod60p.jpg",
-    caption: "There goes my serious face again." },
+    caption: "I’d know that smile in a crowded Janpath." },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013032_Instagram_meqf3q.jpg",
     caption: "My favourite reason to check my phone." },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661307/Screenshot_20261231_013005_Instagram_vt85oc.jpg",
     caption: "Janpath called. They want their cover girl back." },
   { url: "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/VID-20261127-WA0017_1_ybhsfe.jpg",
-    caption: "Conrad, did you code her a whole website? Didn’t think so." }
+    caption: "Conrad, what’s her Wordle streak? Yeah, I thought so. 😌" }
 ]
 const wallPhotos = [memories[0].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661309/20261223_161654_szetal.jpg", memories[2].url, memories[4].url, "https://res.cloudinary.com/dxt4kt6b3/image/upload/v1798661306/Screenshot_20261231_013304_Instagram_uujejw.jpg", memories[5].url]
 const $ = id => document.getElementById(id)
