@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="none">
+<defs>
+<g id="side">
+<path d="M-10 540C110 620 208 450 130 448S109 590 266 490" fill="none" stroke="#e0838d" stroke-width="2" stroke-dasharray="7 7"/>
+<g fill="#e16a7e">
+<defs><path id="h" d="M0 0C-13-40-55-14-25 17L0 39 23 14C50-21 8-32 0 0"/></defs>
+<use href="#h" transform="translate(260 482) rotate(29) scale(.52)"/>
+<use href="#h" transform="translate(310 184) rotate(-25) scale(.8)" fill="none" stroke="#d74864" stroke-width="4"/>
+<use href="#h" transform="translate(159 724) rotate(-27) scale(.38)"/>
+</g>
+<g fill="#ce9045"><defs><path id="s" d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21"/></defs>
+<use href="#s" x="172" y="274"/><use href="#s" transform="translate(202 250) scale(.55)"/>
+<use href="#s" x="331" y="682"/><circle cx="282" cy="365" r="3"/><circle cx="386" cy="807" r="4"/></g></g>
+</defs><use href="#side"/><use href="#side" transform="translate(1400 900) rotate(180)"/></svg>
