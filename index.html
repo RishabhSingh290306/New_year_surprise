@@ -43,13 +43,15 @@
 <button class="cta" data-page="letter">Unlock your letter &nbsp; 🔐</button>
 </section>
 <section hidden id="lock" class="paper">
-<small>🔒 &nbsp; For Nandani only</small>
-<h2>One little secret</h2>
-<p>Spell the nickname you keep telling me not to call you.</p>
-<output id="answer" aria-live="polite"></output>
+<small>🔥 &nbsp; Our New Year streak</small>
+<h2>One more puzzle</h2>
+<p>Krillion, Wordle… and now one just for us. What do I do every time your name lights up my phone?</p>
+<div id="board"></div>
+<div class="legend">🟩 Right spot &nbsp; 🟨 Wrong spot &nbsp; ⬛ Absent</div>
+<div id="hint" role="status"></div>
+<button hidden id="read" class="cta" data-page="letter">Open your letter →</button>
+<button hidden id="reset">↺ Play again</button>
 <div id="keys"></div>
-<div id="hint" role="status">Tap the letters in order.</div>
-<button id="reset">↺ Start over</button>
 </section>
 <section hidden id="letter" class="paper">
 <small>01 / 03 &nbsp; • &nbsp; A letter for you</small>
@@ -57,6 +59,7 @@
 <p>Okay, okay, I can hear you saying “don’t call me that” from here. 😭</p>
 <p>I thought I knew what my favourite part of 2026 was going to be. Then, just as the year was packing up, I found you.</p>
 <p>Remember how you’d always say “we’re just friends”? I wish you could see the stupid smile on my face every time we flirt. I’m doing a terrible job of being just your friend, babu.</p>
+<p>I love that we have our little Krillion and Wordle streaks. Even on a busy day, there’s this tiny part of it that’s ours.</p>
 <p>I love you, Nandani. I love that I get to be soft with you. And yes, I fully intend to pamper you even more this year, shweetu.</p>
 <p>I keep thinking about our first proper date. I’m excited for that, but also for the hundred little ordinary days after it. I want to hear all about your day, steal your fries and laugh with you until we forget what started it.</p>
 <p>We can take our time figuring out what to call this. I’m just so happy I get to start 2027 with you.</p>
@@ -64,13 +67,16 @@
 <button class="cta" data-page="album">Run down memory lane &nbsp; →</button>
 </section>
 <section hidden id="album">
-<small>02 / 03 &nbsp; • &nbsp; Rishabh’s route</small>
-<h2>Memory lane</h2>
+<small>✦ &nbsp; 02 / 03 &nbsp; • &nbsp; The midnight run &nbsp; ✦</small>
+<h2>Memory Lane</h2>
 <div id="lane">
-<svg viewBox="0 0 360 160" aria-hidden="true">
-<g id="track" stroke="#b6c9b0" stroke-width="27">
-<path id="route" fill="none"  />
-<use href="#route" stroke="#fff" style="stroke:white;stroke-width:3;stroke-dasharray:6 6"/>
+<svg viewBox="0 0 420 430" aria-label="Rishabh running to Nandani’s photos">
+<g id="track">
+<g stroke="#696090" stroke-width="36">
+<path id="route" fill="none"/>
+<use href="#route" stroke="#ffdb8e" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/>
+</g>
+<g id="prints"></g>
 </g>
 <g id="runner">
 <g id="boy" stroke-linecap="round" stroke-linejoin="round">
@@ -88,10 +94,10 @@
 <circle cx="8" cy="-44" r="1.7"/><circle cx="-3" cy="-44" r="1.7"/>
 <path d="M1-39q3 3 6 0" fill="none" stroke="#542d22" stroke-width="1.6"/>
 </g></g></svg>
+<div id="note" hidden aria-live="polite"></div>
 </div>
-<figure><img id="photo" alt="Nandani"><div hidden id="placeholder">♡</div><figcaption></figcaption></figure>
-<nav><button id="prev" aria-label="Previous photo">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next photo">Run →</button></nav>
-<button class="cta" data-page="wish">One last wish &nbsp; ✧</button>
+<nav><button id="prev" aria-label="Previous photo">←</button><span id="count"></span><button id="next">Next photo →</button></nav>
+<dialog id="zoom"><button id="close">Close ×</button><img id="full" alt="Nandani"><p id="fullnote"></p></dialog>
 </section>
 <section hidden id="wish" class="paper">
 <small>03 / 03 &nbsp; • &nbsp; My midnight wish</small>

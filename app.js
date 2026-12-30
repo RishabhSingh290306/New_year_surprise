@@ -36,97 +36,176 @@ for (const [slot,i] of [0,3,5,7,8,10].entries()) {
 }
 
 let unlocked = false
-let attempt = ''
+const secret = 'SMILE'
+let guess = ''
+let row = 0
+const message = text => $('hint').textContent = text
+function paint() {
+  Array.from($('board').children[row].children).forEach((tile,i) => {
+    tile.textContent = guess[i] || ''
+  })
+}
 function resetLock() {
-  attempt = ''
-  $('answer').textContent = '_ _ _ _'
-  $('hint').textContent = 'Tap the letters in order.'
-  for (const key of $('keys').children) key.disabled = false
+  row = 0
+  guess = ''
+  $('board').innerHTML = ('<div>'+'<span></span>'.repeat(5)+'</div>').repeat(6)
+  for (const key of $('keys').querySelectorAll('button')) key.className = ''
+  message('Guess five letters, then press Enter.')
+  $('reset').hidden = true
 }
-for (const char of 'UNRA') {
-  const key = document.createElement('button')
-  key.textContent = char
-  key.onclick = () => {
-    key.disabled = true
-    attempt += char
-    $('answer').textContent = attempt.padEnd(4,'_').split('').join(' ')
-    if (attempt === 'RANU') {
+function play(key) {
+  if (unlocked || row >= 6) return
+  if (key === 'Enter') {
+    if (guess.length !== 5) return message('Fill all five squares first.')
+    const left = [...secret]
+    const result = [...guess].map((c,i) => {
+      if (c !== left[i]) return 'miss'
+      left[i] = null
+      return 'exact'
+    })
+    const rank = ['', 'miss','near','exact']
+    result.forEach((state,i) => {
+      const letter = guess[i]
+      const pos = left.indexOf(letter)
+      if (state === 'miss' && pos !== -1) {
+        left[pos] = null
+        result[i] = 'near'
+      }
+      const tile = $('board').children[row].children[i]
+      tile.className = result[i]
+      tile.setAttribute('aria-label',letter+' '+result[i])
+      const button = $('key'+letter)
+      if (rank.indexOf(button.className)<rank.indexOf(result[i])) button.className = result[i]
+    })
+    row++
+    if (guess === secret) {
       unlocked = true
+      message('🔥 Streak saved! You just made me smile again.')
       document.querySelector('#cover .cta').textContent = 'Read your letter'
-      openPage('letter')
-    } else if (attempt.length === 4) {
-      $('hint').textContent = 'Almost, babu! Try again starting with RA.'
-      $('reset').focus()
+      $('read').hidden = false
+      $('read').focus()
+      return
     }
-  }
-  $('keys').append(key)
+    guess = ''
+    if (row === 6) {
+      $('reset').hidden = false
+      return message('It’s SMILE. Try again, our streak is safe!')
+    }
+    message(row >= 4 ? 'S M I _ E  •  Just one letter left!' : 'Hint: It starts with S. You do it too, babu.')
+  } else if (key === 'Backspace') guess = guess.slice(0,-1)
+  else if (/^[A-Z]$/.test(key) && guess.length<5) guess += key
+  paint()
 }
+for (const line of ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM']) {
+  const group = document.createElement('div')
+  const letters = [...line]
+  if (line.startsWith('Z')) {
+    letters.unshift('Enter')
+    letters.push('Backspace')
+  }
+  for (const letter of letters) {
+    const key = document.createElement('button')
+    key.textContent = letter === 'Backspace' ? '⌫' : letter
+    key.id = 'key'+letter
+    key.setAttribute('aria-label',letter)
+    key.onclick = () => play(letter)
+    group.append(key)
+  }
+  $('keys').append(group)
+}
+document.addEventListener('keydown',e => {
+  if ($('lock').hidden || unlocked || row===6 || e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === 'Enter' && !$('keys').contains(e.target) && e.target.tagName==='BUTTON') return
+  if (/^[a-z]$/i.test(e.key) || ['Enter','Backspace'].includes(e.key)) {
+    e.preventDefault()
+    play(e.key.length===1 ? e.key.toUpperCase() : e.key)
+  }
+})
 $('reset').onclick = resetLock
 
-// Each curve ends at a numbered photo stop. Scroll the map under the runner.
+// Photos and runner share a single moving coordinate system.
 const route = $('route')
 const stops = [0]
-let path = 'M180 0'
-let x = 180
+const stride = 390
+let path = 'M100 0'
 photos.forEach((url,i) => {
-  const end = i%2 ? 285 : 75
-  const y = i*140
-  path += ' C'+[x,y+70,end,y+70,end,y+140].join(' ')
+  const y = (i+1)*stride
+  const right = i%2
+  const x = right ? 194 : 226
+  const bend = right ? 22 : 398
+  path += ' C'+[bend,y-300,bend,y-80,x,y].join(' ')
   route.setAttribute('d',path)
   stops.push(route.getTotalLength())
-  x = end
-  const pin = document.createElementNS(route.namespaceURI,'g')
-  pin.setAttribute('stroke','none')
-  pin.setAttribute('transform','translate('+end+' '+(y+140)+')')
-  pin.innerHTML = '<circle r="16" fill="#274c47" stroke="white" stroke-width="3"/><text y="5" text-anchor="middle" fill="white">'+(i+1)+'</text><text x="'+(i%2?-195:195)+'" font-size="26">'+['🌲','🌻','🏡','🌳'][i%4]+'</text>'
-  $('track').append(pin)
+  const photo = document.createElementNS(route.namespaceURI,'g')
+  photo.setAttribute('transform','translate('+(right?235:15)+' '+(y-254)+') rotate('+(right?4:-4)+' 85 128)')
+  photo.innerHTML = `
+    <rect width="170" height="270" rx="4" fill="#fff9e9"/>
+    <rect x="7" y="7" width="156" height="242" fill="#39345a"/>
+    <text x="85" y="150" font-size="55" text-anchor="middle" fill="#ffcf83">✧</text>
+    <image href="${url}" x="7" y="7" width="156" height="242" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="52" y="-8" width="66" height="20" fill="#f7ca82" opacity=".8"/>
+    <text x="85" y="264" fill="#352944" font-size="12" text-anchor="middle">Tap to enlarge</text>`
+  photo.onclick = () => {
+    if (i !== index || moving) return
+    $('full').src = url
+    $('fullnote').textContent = notes[i]
+    $('zoom').showModal()
+  }
+  $('prints').append(photo)
 })
+$('close').onclick = () => $('zoom').close()
 let index = 0
-let frame
+let frame, moving
 function showPhoto(step) {
-  cancelAnimationFrame(frame)
+  if (moving) return
+  moving = true
   const start = step ? stops[index+1] : stops[index]
   index += step
   const end = stops[index+1]
-  const card = document.querySelector('figure')
-  card.classList.add('waiting')
   $('prev').disabled = $('next').disabled = true
+  $('note').hidden = true
   $('count').textContent = 'Running…'
-  const img = $('photo')
-  img.hidden = true
-  $('placeholder').hidden = false
-  img.onload = () => {
-    img.hidden = false
-    $('placeholder').hidden = true
-  }
-  img.src = photos[index]
-  document.querySelector('figcaption').textContent = notes[index]
   const began = performance.now()
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   $('boy').classList.add('running')
   function move(time) {
-    const t = still ? 1 : Math.min(1,Math.max(0,(time-began)/1100))
-    const point = route.getPointAtLength(start+(end-start)*t)
-    $('track').setAttribute('transform','translate(0 '+(103-point.y)+')')
-    $('runner').setAttribute('transform','translate('+point.x+' 88)')
-    if (t < 1) {
+    const t = still ? 1 : Math.min(1, Math.max(0,(time-began)/1450))
+    const point = route.getPointAtLength(start+(end-start)*t*t*(3-2*t))
+    $('track').setAttribute('transform','translate(0 '+(327-point.y)+')')
+    $('runner').setAttribute('transform','translate('+point.x+' 327) scale('+(index%2?1.16:-1.16)+' 1.16)')
+    if (t<1) {
       frame = requestAnimationFrame(move)
       return
     }
+    moving = false
     $('boy').classList.remove('running')
-    card.classList.remove('waiting')
+    $('note').textContent = notes[index]
+    $('note').classList.toggle('left',!!(index%2))
+    $('note').hidden = false
     $('count').textContent = (index+1)+' / '+photos.length
-    $('prev').disabled = index === 0
-    $('next').disabled = index === photos.length-1
+    $('prev').disabled = index===0
+    $('next').disabled = false
+    $('next').textContent = index===photos.length-1 ? 'Midnight wish ✦' : 'Next photo →'
+    if (!still) {
+      for (let n=0;n<32;n++) {
+        const spark = document.createElement('span')
+        spark.className = 'spark'
+        spark.style.left = index%2 ? '74%' : '26%'
+        $('lane').append(spark)
+        spark.animate([{transform:'scale(1)'},{transform:'translate('+Math.cos(n)*185+'px,'+Math.sin(n)*185+'px) scale(0)',opacity:0}],{duration:700+n*15}).onfinish=()=>spark.remove()
+      }
+    }
   }
   frame = requestAnimationFrame(move)
 }
-$('next').onclick = () => showPhoto(1)
+$('next').onclick = () => index===photos.length-1 ? openPage('wish') : showPhoto(1)
 $('prev').onclick = () => showPhoto(-1)
 const pages = ['cover','lock','letter','album','wish']
 let current = 0
 function openPage(page) {
   cancelAnimationFrame(frame)
+  moving = false
+  document.body.classList.toggle("night",page==="album")
   if (page === 'letter' && !unlocked) page = 'lock'
   if (page === 'lock') {
     if (unlocked) page = 'cover'

@@ -56,27 +56,13 @@ small,h2,em,figcaption{color:#325c57}
 #wall div:nth-child(4){right:-3%;top:40%;rotate:-9deg}
 #wall div:nth-child(5){top:69%;left:7%}
 #wall div:nth-child(6){top:68%;right:7%}
-#lock p{text-align:center;max-width:330px}
-#answer{font:32px monospace;display:block}
-#keys button{margin:20px 4px;border:1px solid #afbea9;background:#eff2e6;border-radius:12px;width:44px;height:52px;font:24px Georgia}
 button:disabled{opacity:.35;cursor:default;transform:none}
 #reset{padding:16px;text-decoration:underline}
-#album{width:min(94vw,460px);background:#fffdf6;padding:14px;border-radius:18px;box-shadow:0 10px 30px #332b171f}
-#album h2{margin:6px auto 0;font-size:36px}
-#lane{background:radial-gradient(#a3b48c55 1px,transparent 1px) 0 0/14px 14px,#eef1dd;border-radius:12px;overflow:hidden}
-#lane svg{max-height:19svh}
 .running .leg{transform-origin:0 -17px;animation:stride .22s alternate infinite}
 .running .other{animation-direction:alternate-reverse}
 .running{animation:bounce .22s infinite alternate}
 @keyframes stride{to{transform:rotate(-48deg)}from{transform:rotate(48deg)}}
 @keyframes bounce{to{transform:translateY(-5px)}}
-figure{width:min(100%,300px);transition:opacity .35s,transform .35s;margin:10px auto;padding:7px}
-figure.waiting{opacity:0;transform:translateY(20px) scale(.9);transition:none}
-#photo,#placeholder{height:min(32svh,340px);background:#eee9d8}
-#placeholder{line-height:30svh}
-figcaption{font-size:24px;min-height:58px}
-nav{margin:12px auto}
-#next{font-size:16px;height:45px}
 @media(max-width:950px){
 #wall{opacity:.82;mask-image:linear-gradient(90deg,black,transparent 25% 75%,black)}
 #wall div{width:25vw;left:-5%;top:16%;border-width:5px;border-bottom-width:14px}
@@ -86,6 +72,39 @@ nav{margin:12px auto}
 #wall div:nth-child(5){left:-8%}
 #wall div:nth-child(6){right:-8%}
 #cover{background:radial-gradient(ellipse,#f7f3e8 40%,transparent 75%)}
-#album{padding:10px}
 }
-@media(prefers-reduced-motion:reduce){figure,.running,.running .leg{animation:none;transition:none}}
+[hidden]{display:none!important}
+#lock{width:min(96vw,490px);padding:20px 8px;border-radius:19px}
+#lock h2{margin:10px 0;font-size:38px}
+#lock p{font:16px/1.35 Georgia;text-align:center;max-width:355px;margin:0 auto 14px}
+#board div,#keys div{display:flex;gap:4px;justify-content:center;margin:4px auto}
+#board span{width:min(11vw,5.4svh,48px);aspect-ratio:1;border:1px solid #b9c9bd;border-radius:7px;display:grid;place-items:center;font:bold 20px Arial}
+#keys button{background:#e2eadf;border-radius:6px;padding:0;flex:1;max-width:40px;height:43px;font:bold 14px Arial}
+#keys #keyEnter,#keys #keyBackspace{flex:1.65;max-width:66px;font-size:12px}
+#lock .exact,#lock .near,#lock .miss{background:#26755e;color:white;border:none}
+#lock .near{background:#ae7219}
+#lock .miss{background:#505863}
+.legend{font:12px Arial;margin-top:12px}
+#hint{font:15px/1.3 Georgia;margin:12px auto;min-height:20px}
+#read{margin-bottom:14px}
+.night{background:radial-gradient(ellipse at 40% 65%,#653669,#23234c 54%,#0e112d);color:#fff6dd}
+.night #wall{opacity:.17}
+.night main{background:radial-gradient(#ffda94 1px,transparent 1.5px) 0 0/89px 101px,radial-gradient(#ffffff78 1px,transparent 1px) 16px 15px/56px 78px;padding:76px 0 10px}
+.night #music,.night nav button{background:#302b50;border-color:#ffdc99}
+.night #back{margin-top:0}
+#album{width:min(96vw,63svh,570px)}
+#album small{color:#ffda94;font-size:11px;letter-spacing:2px}
+#album h2{font-size:clamp(40px,7svh,72px);color:#fff6dd;margin:8px auto 0}
+#lane{position:relative;overflow:hidden;container-type:inline-size;mask-image:linear-gradient(transparent,#000 10% 88%,transparent)}
+#prints g{cursor:zoom-in}
+#note{position:absolute;top:21%;right:3%;width:46%;padding:4% 2%;font:600 6.2cqw/1.06 book;background:#fff7df;color:#36284e;rotate:3deg;border-radius:18px 18px 18px 0;animation:appear .48s ease-out}
+#note.left{left:3%;rotate:-3deg;border-radius:18px 18px 0 18px}
+.spark{position:absolute;top:45%;background:#ffdb8e;box-shadow:0 0 9px gold;width:6px;height:6px;border-radius:50%;pointer-events:none}
+#album nav{margin:0 auto 8px}
+#album #next{background:#ffda94;color:#302344;font:bold 15px Arial;padding:14px 18px}
+#zoom{width:min(94vw,580px);background:#fff8e8;border:0;border-radius:12px;color:#36284e}
+#zoom::backdrop{background:#090820da}
+#zoom img{height:70svh;background:transparent}
+#zoom button{padding:10px}
+#zoom p{margin:10px auto}
+@media(prefers-reduced-motion:reduce){#note,.running,.running .leg{animation:none}}
