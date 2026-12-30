@@ -152,7 +152,7 @@ $('back').onclick = () => openPage(pages[current-1])
 
 const song = $('song')
 let waitingForGesture = false
-song.volume = .32
+song.volume = 0.224
 function updateMusic() {
   $('music').textContent = song.paused ? '♫ Music off' : '♫ Music on'
   $('music').setAttribute('aria-pressed',String(!song.paused))
