@@ -1,15 +1,19 @@
 const deck = (() => {
   const tracks = [
-    ['The Summer I Turned Pretty','Main theme','soundtrack.m4a','#ed5934'],
     ['Call It What You Want','Taylor Swift','call-it.mp3','#399890'],
-    ['Call It What You Want','Alternate recording','alternate.mp3','#ab5c80']
+    ['Stupid Song','Olivia Rodrigo','stupid-song.mp3','#ed5934'],
+    ['Purple (Happy Version)','Olivia Rodrigo','purple.mp3','#9564b8'],
+    ['Cigarette Smoke','Olivia Rodrigo','cigarette-smoke.mp3','#557698'],
+    ['U Me ♡ (Instrumental)','Olivia Rodrigo · Djancarlo Shatunov','u-me.mp3','#ab5c80']
   ]
   const tape = $('tape')
   tape.volume = .32
   const notes = [
-    'For the winter that felt like summer. ☀',
     'For two “just friends” who flirt an awful lot.',
-    'Same title, different take. This one’s for our late nights.',
+    'For the stupid grin I get when you text me.',
+    'For the days you make brighter just by showing up.',
+    'For our late-night conversations.',
+    'You sing, I’ll play guitar. Deal?',
     'A private concert for one. Sorry, Conrad.',
     'I’d learn your favourite song just to hear you sing along.',
     'If you’re smiling right now, I’m counting this as a successful gig.'
