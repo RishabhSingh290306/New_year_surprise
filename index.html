@@ -137,14 +137,20 @@
 <button class="cta" data-page="finale">Season finale →</button>
 </section>
 <section hidden id="finale">
-<small>Season finale &nbsp; • &nbsp; At midnight</small>
-<h2>The Year We Met</h2>
-<video controls playsinline preload="none" poster="cover.jpg" src="message.mp4" aria-label="A New Year’s message for Nandani"></video>
-<details><summary>Read the message</summary>
-<p>Nandani, I thought 2026 had already given me all its surprises. Then I found you.</p>
-<p>“Just friends” — somehow that became me smiling at my phone and looking forward to our next five-letter word.</p>
-<p>You and me. I can’t wait for our first date. And when December comes around again, I hope it’s still you and me.</p>
-<p>Happy 2027, my love. I love you, Nandani.</p></details>
+<small>Season finale &nbsp; • &nbsp; Cousins Beach</small>
+<h2 id="wishTitle">Three wishes at midnight</h2>
+<div id="stars">
+<svg viewBox="0 0 300 105" aria-hidden="true"><path d="M42 74 L150 32 L258 74" stroke="#ffdf9d" stroke-dasharray="3 6" fill="none"/></svg>
+<button aria-label="First wish" aria-pressed="false">✦</button>
+<button aria-label="Second wish" aria-pressed="false">✦</button>
+<button aria-label="Third wish" aria-pressed="false">✦</button>
+</div>
+<div id="wishText" aria-live="polite">
+<p>Tap each star to see what I’m wishing for with you this year.</p>
+</div>
+<button class="cta" id="midnight" hidden>Light up the sky ✧</button>
+<button hidden id="rewish">Read the wishes again</button>
+<div id="sparks" aria-hidden="true"></div>
 </section>
 <button hidden id="back">← Back</button>
 </main>

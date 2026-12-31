@@ -120,7 +120,6 @@ $('reset').onclick = resetLock
 const pages = ['ocean','cover','lock','letter','album','deck','finale']
 let current = 0
 function openPage(page) {
-  document.querySelector("video").pause()
   if (pages[current] === 'deck') deck.leave()
   document.body.classList.toggle('listening',page === 'deck')
   if (page === 'deck') deck.enter()
@@ -202,3 +201,64 @@ new ResizeObserver(([entry]) => {
   const aspect = (width/1440)/(height/540)
   $('sunShape').setAttribute('transform','scale('+1/Math.sqrt(aspect)+' '+Math.sqrt(aspect)+')')
 }).observe($('coast'))
+
+const wishes = [
+  'Our first date. You pick the outfit, I’ll plan the rest. And yes, I’m already nervous.',
+  'A whole year of Wordle together. Even on the days we both pretend we got it in three.',
+  'Next December, I want to be holding your hand when we count down from ten.'
+]
+const stars = [...$('stars').querySelectorAll('button')]
+stars.forEach((star, i) => {
+  star.onclick = () => {
+    star.setAttribute('aria-pressed', 'true')
+    $('wishText').textContent = wishes[i]
+    $('midnight').hidden = !stars.every(s => s.getAttribute('aria-pressed') === 'true')
+  }
+})
+
+$('midnight').onclick = () => {
+  $('stars').hidden = true
+  $("rewish").hidden = false
+  $('wishTitle').textContent = 'Happy 2027, Nandani!'
+  $('wishText').innerHTML = `
+    <p>Just when I thought 2026 was done surprising me, I found you.</p>
+    <p>For two people who were “just friends,” we sure did a lot of flirting. I still smile every time your name lights up my phone.</p>
+    <p>I love you, jaan. I’m so happy I get to start this year with you. ♡</p>
+    <em>Yours, Rishabh</em>`
+  $('midnight').textContent = 'More fireworks ✧'
+  $('sparks').replaceChildren()
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('midnight').hidden = true
+    $('wishTitle').focus()
+    return
+  }
+  for (let burst = 0; burst < 7; burst++) {
+    const x = 8 + Math.random() * 84
+    const y = 12 + Math.random() * 50
+    for (let i = 0; i < 36; i++) {
+      const dot = document.createElement('i')
+      const angle = i * Math.PI / 18
+      const radius = i % 2 ? 16 : 26
+      const color = ['#ffe095','#ff9dab','#89efff'][burst % 3]
+      dot.style.cssText = `left:${x}%;top:${y}%;color:${color}`
+      $('sparks').append(dot)
+      const dx = radius * Math.cos(angle)
+      const dy = radius * Math.sin(angle)
+      dot.animate([
+        {transform:'translate(0,0)',opacity:1},
+        {transform:`translate(${dx}vmin,${dy}vmin)`,opacity:1,offset:.55},
+        {transform:`translate(${dx*1.15}vmin,${dy*1.15+8}vmin)`,opacity:0}
+      ], {duration:1600,delay:burst*460,easing:'ease-out'}).onfinish = () => dot.remove()
+    }
+  }
+}
+
+$('rewish').onclick = () => {
+  $('sparks').replaceChildren()
+  $('rewish').hidden = true
+  $('stars').hidden = false
+  $('wishTitle').textContent = 'Three wishes at midnight'
+  $('midnight').textContent = 'Light up the sky ✧'
+  stars[0].click()
+  stars[0].focus()
+}
