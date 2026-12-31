@@ -257,3 +257,43 @@ body.opening{background:#528f9f}
 .hud output{text-transform:none}
 #catch{position:relative}
 #catch::before{content:'';position:absolute;left:10px;top:-14px;width:34px;height:34px;background:var(--shrimp) center/contain no-repeat;image-rendering:pixelated}
+
+/* Cassette library */
+#library{font:14px Arial;margin-left:auto;margin-right:8px;padding:9px 12px;border:1px solid currentColor;border-radius:30px}
+.opening #library,.diving #library,.listening #library,.listening #music,.listening #wall,.listening #coast{display:none}
+.listening{background:radial-gradient(ellipse at top,#fff3d6,#efc594 70%,#cb9467);color:#402b23}
+.listening main{padding:74px 10px 18px;min-height:100svh}
+#deck{width:min(93vw,440px);text-align:center}
+#deck small{color:#87492d;font:700 11px monospace;letter-spacing:2px}
+#deck h2{color:#452921;margin:10px 0 14px;font-size:clamp(38px,7svh,55px);outline:none}
+#cassette{width:min(100%,51svh);margin:auto;aspect-ratio:1.55;container-type:inline-size;position:relative;border:4px solid #37261e;border-radius:12px;background:repeating-linear-gradient(#543627 0 2px,#573b2f 2px 4px);box-shadow:inset 0 0 0 2px #937352,0 5px #271a18,0 14px 24px #46241755}
+#cassette:before,#cassette:after{content:'⊕';position:absolute;left:2%;font:bold 4cqw monospace;color:#ba9469;text-shadow:90cqw 0 #ba9469}
+#cassette:before{top:1%}
+#cassette:after{bottom:2%}
+.sticker{position:absolute;inset:7% 4% 24%;background:#f9eac7;clip-path:polygon(6% 0,94% 0,100% 12%,100% 100%,0 100%,0 12%)}
+#handwriting{font:6.3cqw/1.6 script;color:#312837}
+.tapeBand{background:var(--stripe);height:62%;display:grid;place-items:center}
+.window{background:#231e24;display:flex;align-items:center;justify-content:space-evenly;width:79%;height:78%;box-shadow:inset 1px 2px 6px black}
+.window span{width:14cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#352b23 29%,transparent 30% 46%,#dec395 47% 60%,#8a755a 61%),repeating-conic-gradient(#fff0c7 0 21deg,#483732 21deg 60deg);animation:spin 2.6s linear infinite paused}
+.playing .window span{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spool{width:24cqw;height:66%;background:radial-gradient(circle at -50% 50%,#543b30 55%,transparent 56%),radial-gradient(circle at 140% 50%,#573a2b 48%,#ba9267 49%);border:2px solid #191519}
+.tapeType{font:bold 2.4cqw/2 monospace;letter-spacing:.25em}
+.base{position:absolute;bottom:0;left:16%;width:68%;color:#231913;background:#896147;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);font:6cqw/2 monospace}
+.tapeTime,.transport{display:flex;align-items:center;justify-content:center;gap:12px;margin:19px 0 12px;font:14px monospace}
+#seek{flex:1;min-width:0;accent-color:#a43d26}
+.transport{gap:5px;margin:0 auto 18px}
+.transport button{width:21%;height:45px;background:#f9ebcc;border:1px solid #614331;box-shadow:0 4px #604531;border-radius:5px;font:bold 18px Arial}
+.transport #playTape,#loopTape[aria-pressed=true]{background:#b43e23;color:white}
+#tapes button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;padding:12px 10px;background:#fff4da80;border-left:7px solid var(--stripe);margin:4px 0;font-size:14px}
+#tapes span{font:12px monospace}
+#tapes button[aria-current=true]{background:#fff9e9;box-shadow:0 2px 6px #5c311c29}
+#tapeStatus{margin:12px}
+@media(max-width:540px){
+ #library,#music{padding:8px;font-size:12px}
+ .series{font-size:16px;gap:3px}
+ .series svg{width:21px}
+ #tapes button{grid-template-columns:auto 1fr;gap:3px 10px}
+ #tapes button span:last-child{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){.window span{animation:none}}

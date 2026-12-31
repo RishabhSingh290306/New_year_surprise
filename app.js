@@ -117,10 +117,13 @@ document.addEventListener('keydown',e => {
 })
 $('reset').onclick = resetLock
 
-const pages = ['ocean','cover','lock','letter','album','finale']
+const pages = ['ocean','cover','lock','letter','album','deck','finale']
 let current = 0
 function openPage(page) {
   document.querySelector("video").pause()
+  if (pages[current] === 'deck') deck.leave()
+  document.body.classList.toggle('listening',page === 'deck')
+  if (page === 'deck') deck.enter()
   if (pages[current] === "album") dive.leave()
   document.body.classList.toggle('diving',page === 'album')
   document.body.classList.toggle('night',page === 'finale')
@@ -148,7 +151,16 @@ document.querySelectorAll('[data-page]').forEach(btn => {
     openPage(btn.dataset.page)
   }
 })
-$('back').onclick = () => openPage(pages[current-1])
+let shortcutFrom = null
+$('library').onclick = () => {
+  shortcutFrom = pages[current]
+  openPage('deck')
+}
+$('back').onclick = () => {
+  const previous = shortcutFrom || pages[current-1]
+  shortcutFrom = null
+  openPage(previous)
+}
 
 const song = $('song')
 let waitingForGesture = false
@@ -176,7 +188,7 @@ $('music').onclick = () => {
 }
 
 function unlockAudio(event) {
-  if (!waitingForGesture || $('music').contains(event.target)) return
+  if (pages[current] === 'deck' || !waitingForGesture || $('music').contains(event.target)) return
   startMusic()
 }
 document.addEventListener('click', unlockAudio)

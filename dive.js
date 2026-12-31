@@ -144,7 +144,7 @@ const dive = (() => {
     $('caption').textContent=memory.caption
     $('again').hidden=!final
     if(final) $('rating').textContent='Dive complete • '+score+' / 700'
-    $('deeper').textContent=final?'Season finale ▶':index===6?'Final memory ↓':'Dive deeper ↓'
+    $('deeper').textContent=final?'Nandani’s mixtape ▶':index===6?'Final memory ↓':'Dive deeper ↓'
     $('deeper').focus()
   }
   $('memory').onload=()=>{
@@ -163,7 +163,7 @@ const dive = (() => {
   }
   $('pass').onclick=()=>submit('')
   $('deeper').onclick=()=>{
-    if(index===7) return openPage('finale')
+    if(index===7) return openPage('deck')
     index++
     if(index===7) reveal()
     else ask()

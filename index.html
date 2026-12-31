@@ -34,7 +34,7 @@
 <path fill="#27585d" d="M0 469Q41 396 112 452Q156 405 217 499Q300 458 390 540H0M1440 383Q1346 380 1318 471Q1230 420 1200 522L1090 540H1440"/>
 </svg>
 
-<div id="wall" aria-hidden="true"></div><header><div class="series"><svg viewBox="0 0 78 60" aria-hidden="true"><g stroke="#218acc" stroke-width="5" fill="none"><path d="M4 9h14q11 0 10 14c-3 30 25 24 23 5S11 9 12 35s42 28 47-1L62 21"/><circle cx="34" cy="34" r="10"/></g><path fill="#218acc" d="M54 31Q57 11 45 4L77 13Q65 14 60 33Z"/></svg>How I Met Nandani</div><button id="music" aria-pressed="false">♫ &nbsp; Music off</button></header>
+<div id="wall" aria-hidden="true"></div><header><div class="series"><svg viewBox="0 0 78 60" aria-hidden="true"><g stroke="#218acc" stroke-width="5" fill="none"><path d="M4 9h14q11 0 10 14c-3 30 25 24 23 5S11 9 12 35s42 28 47-1L62 21"/><circle cx="34" cy="34" r="10"/></g><path fill="#218acc" d="M54 31Q57 11 45 4L77 13Q65 14 60 33Z"/></svg>How I Met Nandani</div><button id="library">Mixtape</button><button id="music" aria-pressed="false">♫ &nbsp; Music off</button></header>
 <audio id="song" loop preload="auto" src="soundtrack.m4a"></audio>
 <main>
 <section id="ocean">
@@ -105,6 +105,29 @@
 </div>
 <dialog id="zoom"><button id="close">Close ×</button><img id="full" alt="Nandani"><p id="fullnote"></p></dialog>
 </section>
+<section hidden id="deck">
+<small>Cousins Beach • Stereo • 2027</small>
+<h2>Nandani’s mixtape</h2>
+<div id="cassette" aria-hidden="true">
+<div class="sticker">
+<div id="handwriting"></div>
+<div class="tapeBand"><div class="window"><span></span><div class="spool"></div><span></span></div></div>
+<div class="tapeType">TYPE I &nbsp; ━━━━━ &nbsp; NORMAL BIAS</div>
+</div>
+<div class="base">● • &nbsp; ▭ &nbsp; • ●</div>
+</div>
+<audio id="tape" preload="metadata"></audio>
+<div class="tapeTime"><output id="elapsed">0:00</output><input id="seek" type="range" min="0" max="100" value="0" step=".1" aria-label="Seek"><output id="length">–:––</output></div>
+<div class="transport">
+<button id="previousTape" aria-label="Previous tape">◀︎◀︎</button>
+<button id="playTape" aria-label="Play">▶︎</button>
+<button id="nextTape" aria-label="Next tape">▶︎▶︎</button>
+<button id="loopTape" aria-pressed="false" aria-label="Repeat tape">↻</button>
+</div>
+<div id="tapes" aria-label="Tape library"></div>
+<div id="tapeStatus" role="status"></div>
+<button class="cta" data-page="finale">Season finale →</button>
+</section>
 <section hidden id="finale">
 <small>Season finale &nbsp; • &nbsp; At midnight</small>
 <h2>The Year We Met</h2>
@@ -119,5 +142,6 @@
 </main>
 <script src="water.js"></script>
 <script src="app.js"></script>
+<script src="deck.js"></script>
 <script src="dive.js"></script>
 </body></html>
