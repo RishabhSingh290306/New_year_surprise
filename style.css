@@ -353,7 +353,9 @@ body:not(.opening,.diving,.listening) header{top:48px}
 #library{margin-top:0}
 #library,#music{height:38px;white-space:nowrap}
 
-#catch.gold{margin-top:12svh;background:transparent;border:0;box-shadow:none;padding:10px}
-#catch.gold::before{position:static;display:block;width:72px;height:72px;margin:0 auto 24px;filter:grayscale(1) sepia(1) saturate(6) brightness(1.5) drop-shadow(0 0 18px #ffbb3699)}
+#catch.gold{margin-top:2svh;background:transparent;border:0;box-shadow:none;padding:10px}
+#catch.gold::before{position:static;display:block;width:8svh;height:8svh;margin:0 auto 10px;filter:grayscale(1) sepia(1) saturate(6) brightness(1.5) drop-shadow(0 0 18px #ffbb3699)}
 .gold #rating{color:#ffdb80;font-size:clamp(24px,6vw,46px);text-shadow:0 0 18px #ffbc4488}
-.gold #caption{margin:24px auto 5svh;max-width:24ch;font-size:clamp(24px,5vw,32px)}
+.gold #caption{margin:12px auto 2svh;max-width:24ch;font-size:clamp(24px,5vw,32px)}
+
+.gold #memory{max-height:30svh;max-width:min(70vw,360px);border:3px solid #ffdb80;box-shadow:0 0 24px #ffbd4244}

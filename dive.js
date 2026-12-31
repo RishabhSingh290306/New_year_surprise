@@ -138,7 +138,7 @@ const dive = (() => {
       $('round').textContent='Dive complete'
       $('catch').classList.add('gold')
       $('catch').hidden=$('again').hidden=false
-      $('snapshot').hidden=true
+      showPhoto(memories[7].url, 'Rishabh and Nandani')
       $('rating').textContent='One in a Krillion'
       $('caption').textContent='Nandani, you’re my one in a krillion. ♡'
       $('deeper').textContent='Nandani’s mixtape ▶'
@@ -150,21 +150,26 @@ const dive = (() => {
     const memory=memories[index]
     $('round').textContent='Memory '+(index+1)+' / '+memories.length
     $('catch').hidden=false
-    $('memory').hidden=$('snapshot').disabled=true
-    $('fallback').hidden=false
-    $('memory').src=memory.url
+    showPhoto(memory.url, 'Nandani')
     $('caption').textContent=memory.caption
     if(final) $('rating').textContent='Final memory'
     $('deeper').textContent=final?'One last descent ↓':index===6?'Final memory ↓':'Dive deeper ↓'
     $('deeper').focus()
+  }
+  function showPhoto(url, alt){
+    $('memory').hidden=$('snapshot').disabled=true
+    $('fallback').hidden=false
+    $('memory').alt=alt
+    $('memory').src=url
   }
   $('memory').onload=()=>{
     $('memory').hidden=$('snapshot').disabled=false
     $('fallback').hidden=true
   }
   $('snapshot').onclick=()=>{
-    $('full').src=memories[index].url
-    $('fullnote').textContent=memories[index].caption
+    $('full').src=$('memory').src
+    $('full').alt=$('memory').alt
+    $('fullnote').textContent=$('caption').textContent
     $('zoom').showModal()
   }
   $('close').onclick=()=>$('zoom').close()
@@ -189,7 +194,6 @@ const dive = (() => {
   }
   $('begin').onclick=$('again').onclick=()=>{
     $('catch').classList.remove('gold')
-    $('snapshot').hidden=false
     $('again').hidden=true
     index=score=depth=0
     ask()
