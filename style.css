@@ -297,3 +297,37 @@ body.opening{background:#528f9f}
  #tapes button span:last-child{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){.window span{animation:none}}
+
+/* Rishabh sits on the left rim of the shortcut. */
+#library{position:relative;margin-top:30px;padding:9px 14px 9px 32px;background:#fff1c9;color:#432b28;border:1px solid #986448;box-shadow:0 3px #986448;font:bold 14px Georgia}
+#library img{width:69px;position:absolute;left:-11px;top:-48px;height:auto;background:none;overflow:visible}
+#library:hover img{transform:rotate(-6deg)}
+@media(max-width:540px){
+ #library{font-size:13px;padding:7px 9px 7px 25px;margin-top:24px}
+ #library img{width:59px;top:-41px;left:-10px}
+ .series{max-width:34vw;line-height:1}
+}
+.listening{background:repeating-linear-gradient(90deg,#ac704010 0 1px,transparent 1px 25px),repeating-linear-gradient(#ac704010 0 1px,transparent 1px 25px),radial-gradient(ellipse at top,#fff6d9,#f1cca6)}
+.listening main{padding-top:62px}
+#deck{width:min(94vw,530px)}
+#deck h2{margin:6px auto 0;font-size:clamp(37px,6svh,54px)}
+#session{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto -10px;position:relative;z-index:1;pointer-events:none}
+#guitar{width:89px;background:none;padding:0;pointer-events:auto}
+#guitar img{display:block;background:none;height:auto;width:100%}
+#dedication{max-width:62%;text-align:left;font:italic 15px/1.25 Georgia;background:#fff9e9;padding:8px 13px;border-radius:16px 16px 16px 2px;box-shadow:0 2px 4px #49342526;margin-bottom:12px}
+.stereo{padding:16px 5% 18px;background:linear-gradient(#eadbc1,#c2ae93);border:2px solid #573a2d;border-radius:19px;box-shadow:inset 0 2px #fff6de,0 5px #613d2a,0 13px 22px #502d1b36}
+#cassette{width:min(100%,42svh);cursor:pointer}
+#levels{display:flex;gap:12px;background:#25211f;color:#ffc599;align-items:center;padding:5px 10px;border:2px solid #675045;border-radius:6px;font:12px monospace;margin:16px 0 6px}
+#meter{height:22px;min-width:0;flex:1}
+.tapeTime{margin:8px 0 10px}
+.transport{margin:0;gap:8px}
+.transport button{font-size:16px;height:40px}
+.transport button:active{transform:translateY(3px);box-shadow:0 1px #604531}
+.shelfLabel{font:700 12px monospace;text-transform:uppercase;letter-spacing:3px;margin:25px auto 10px}
+#tapes{display:flex;gap:6px;align-items:stretch}
+#tapes button{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:flex-start;gap:5px;flex:1;min-width:0;margin:0;padding:9px 3px;border:2px solid transparent;border-radius:9px;font-size:13px}
+#tapes button[aria-current=true]{border-color:var(--stripe);box-shadow:0 3px var(--stripe)}
+#tapes button span:last-child{font-size:11px}
+.mini{width:min(85%,94px);aspect-ratio:1.6;border:4px solid #452e25;border-radius:5px;background:linear-gradient(#fff1cd 0 24%,var(--stripe) 24% 75%,#fff1cd 75% 82%,#54382b 82%);display:grid;place-items:center;box-shadow:0 2px 3px #402b2344}
+.mini:before{content:'';width:76%;height:36%;background:radial-gradient(circle at 22% 50%,#3e302d 6%,#f4d7a9 7% 13%,transparent 14%),radial-gradient(circle at 78% 50%,#3e302d 6%,#f4d7a9 7% 13%,transparent 14%),#261f21}
+#deck .cta{margin-top:24px}

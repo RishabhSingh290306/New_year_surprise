@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 116">
+<style>
+@media(prefers-reduced-motion:no-preference){
+#foot{transform-origin:34px 78px;animation:kick 1.3s ease-in-out infinite alternate}
+#arm{transform-origin:30px 53px;animation:kick .43s ease-in-out infinite alternate}
+#notes{animation:rise 2.4s infinite}
+@keyframes kick{from{transform:rotate(-11deg)}to{transform:rotate(12deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(9px)}35%,70%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+}
+</style>
+<g stroke="#301e25" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="notes" fill="#dd503d" stroke="none"><path d="M76 28V11l17-4v16a5 4 0 1 1-3-4v-7l-11 3v13a5 4 0 1 1-3-4Z"/><path fill="#317c91" d="M13 39V24l8 3v4l-5-2v11a5 4 0 1 1-3-4Z"/></g>
+<path d="M27 71Q29 86 50 80L75 80Q84 77 76 69L51 60Z" fill="#3c648b"/>
+<path d="M71 73q7-9 12 0l4 7H71Z" fill="#fff6db"/>
+<g id="foot"><path d="M28 75l2 26h12l1-24" fill="#436f9c"/><path d="M29 96h14v6l7 4q3 5-4 5H29Z" fill="#f6eee0"/><path d="M30 107h18m-9-5h4"/></g>
+<path d="M25 70Q20 39 43 39Q63 36 71 63L56 75Z" fill="#f68b3e"/>
+<g transform="rotate(9 44 28)">
+<path d="M26 23Q25 8 47 9T65 29Q64 47 45 47Q31 46 27 36C17 36 18 25 26 27Z" fill="#e8a36f"/>
+<path d="M26 30Q17 25 22 18Q15 15 26 11Q24 3 35 7Q43-2 51 6Q68 3 66 14Q78 20 64 24L56 17Q52 25 34 23L31 33Z" fill="#352331"/>
+<path d="M39 31q3-4 6 0m10 0q3-4 6 0m-15 6q4 6 9 0" fill="none"/>
+<path d="M33 35h5m21 0h3" stroke="#db7060" stroke-width="4"/>
+</g>
+<g transform="rotate(-22 53 62)">
+<path d="M38 48C15 37 11 76 34 77C46 78 42 71 56 74C73 77 73 47 57 49Q46 52 38 48Z" fill="#ffc356"/>
+<circle cx="49" cy="61" r="7" fill="#603428"/>
+<path d="M56 58h40v6H56z" fill="#95512d"/>
+<rect x="94" y="55" width="18" height="11" rx="3" fill="#ce763d"/>
+<path d="M99 53v3m7-3v3m-7 10v3m7-3v3M32 56v10"/>
+<path d="M32 60h74M32 62h74" stroke="#ffedb5" stroke-width=".9"/>
+<path d="M75 64q0-10 5-5q8-2 5 7q-4 6-10-2Z" fill="#e8a36f"/>
+</g>
+<g id="arm"><path d="M25 49Q19 59 26 63L39 68" fill="none" stroke-width="11"/><path d="M25 49Q19 59 26 63L39 68" fill="none" stroke="#f68b3e" stroke-width="7"/><circle cx="41" cy="68" r="5" fill="#e8a36f"/></g>
+</g></svg>
