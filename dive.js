@@ -81,7 +81,7 @@ const dive = (() => {
     const sinking=stage==='sinking'
     const x=w*(sinking ? .5 : stage==='surface' ? .72 : .13)+Math.sin(t)*4
     const y=h*(sinking ? .34+.35*(depth-from)/(target-from) : stage==='surface' ? .72 : .44)+Math.sin(t*2)*3
-    ctx.drawImage(badge,Math.round(x)-8,Math.round(y)-8)
+    if(stage!=='gold') ctx.drawImage(badge,Math.round(x)-8,Math.round(y)-8)
   }
   function resize(){
     canvas.width=Math.round(innerWidth/Math.max(2,innerHeight/205))
@@ -133,6 +133,18 @@ const dive = (() => {
     $('prompt').hidden=true
   }
   function reveal(){
+    if(index===memories.length){
+      stage='gold'
+      $('round').textContent='Dive complete'
+      $('catch').classList.add('gold')
+      $('catch').hidden=$('again').hidden=false
+      $('snapshot').hidden=true
+      $('rating').textContent='One in a Krillion'
+      $('caption').textContent='Nandani, you’re my one in a krillion. ♡'
+      $('deeper').textContent='Nandani’s mixtape ▶'
+      $('deeper').focus()
+      return
+    }
     stage='memory'
     const final=index===memories.length-1
     const memory=memories[index]
@@ -142,9 +154,8 @@ const dive = (() => {
     $('fallback').hidden=false
     $('memory').src=memory.url
     $('caption').textContent=memory.caption
-    $('again').hidden=!final
-    if(final) $('rating').textContent='Dive complete • '+score+' / 700'
-    $('deeper').textContent=final?'Nandani’s mixtape ▶':index===6?'Final memory ↓':'Dive deeper ↓'
+    if(final) $('rating').textContent='Final memory'
+    $('deeper').textContent=final?'One last descent ↓':index===6?'Final memory ↓':'Dive deeper ↓'
     $('deeper').focus()
   }
   $('memory').onload=()=>{
@@ -163,12 +174,23 @@ const dive = (() => {
   }
   $('pass').onclick=()=>submit('')
   $('deeper').onclick=()=>{
-    if(index===7) return openPage('deck')
+    if(stage==='gold') return openPage('deck')
+    if(stage!=='memory') return
     index++
-    if(index===7) reveal()
+    if(index===memories.length){
+      $('catch').hidden=true
+      $('round').textContent='Last descent'
+      from=depth
+      target=depth+1000
+      start=performance.now()
+      stage='sinking'
+    } else if(index===memories.length-1) reveal()
     else ask()
   }
   $('begin').onclick=$('again').onclick=()=>{
+    $('catch').classList.remove('gold')
+    $('snapshot').hidden=false
+    $('again').hidden=true
     index=score=depth=0
     ask()
   }
